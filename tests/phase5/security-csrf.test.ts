@@ -7,9 +7,10 @@ describe("CSRF same-origin enforcement", () => {
       isSameOriginMutationRequest({
         method: "GET",
         pathname: "/api/storefront/search",
-        hostHeader: "voltgearpk.example",
         originHeader: "https://other-site.example",
         refererHeader: null,
+        appUrl: "https://store.example.pk",
+        nodeEnv: "production",
       })
     ).toBe(true);
   });
@@ -19,21 +20,49 @@ describe("CSRF same-origin enforcement", () => {
       isSameOriginMutationRequest({
         method: "POST",
         pathname: "/api/admin/orders",
-        hostHeader: "voltgearpk.example",
         originHeader: "https://evil.example",
         refererHeader: null,
+        appUrl: "https://store.example.pk",
+        nodeEnv: "production",
       })
     ).toBe(false);
   });
 
-  it("allows same-origin mutations and exempts signed payment webhooks", () => {
+  it("rejects missing Origin and Referer when Sec-Fetch-Site is absent", () => {
+    expect(
+      isSameOriginMutationRequest({
+        method: "POST",
+        pathname: "/api/storefront/cart",
+        originHeader: null,
+        refererHeader: null,
+        secFetchSiteHeader: null,
+        appUrl: "https://store.example.pk",
+        nodeEnv: "production",
+      })
+    ).toBe(false);
+
+    expect(
+      isSameOriginMutationRequest({
+        method: "POST",
+        pathname: "/api/storefront/cart",
+        originHeader: null,
+        refererHeader: null,
+        secFetchSiteHeader: "same-origin",
+        appUrl: "https://store.example.pk",
+        nodeEnv: "production",
+      })
+    ).toBe(true);
+  });
+
+  it("allows same-origin mutations matching APP_URL and exempts signed payment webhooks", () => {
     expect(
       isSameOriginMutationRequest({
         method: "POST",
         pathname: "/api/storefront/checkout",
-        hostHeader: "localhost:3000",
-        originHeader: "http://localhost:3000",
+        originHeader: "https://store.example.pk",
         refererHeader: null,
+        appUrl: "https://store.example.pk",
+        nodeEnv: "production",
       })
     ).toBe(true);
 
@@ -41,9 +70,10 @@ describe("CSRF same-origin enforcement", () => {
       isSameOriginMutationRequest({
         method: "POST",
         pathname: "/api/payments/webhook/SANDBOX",
-        hostHeader: "voltgearpk.example",
         originHeader: "https://gateway.provider.example",
         refererHeader: null,
+        appUrl: "https://store.example.pk",
+        nodeEnv: "production",
       })
     ).toBe(true);
   });

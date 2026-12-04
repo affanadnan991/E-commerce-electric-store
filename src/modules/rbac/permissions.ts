@@ -19,6 +19,10 @@ export const PERMISSIONS = {
   PAYMENTS_REFUNDS_MANAGE: "payments:refunds:manage",
   RBAC_USERS_MANAGE: "rbac:users:manage",
   AUDIT_READ: "audit:read",
+  REVIEWS_MODERATE: "reviews:moderate",
+  RETURNS_MANAGE: "returns:manage",
+  COUPONS_WRITE: "coupons:write",
+  ANALYTICS_READ: "analytics:read",
 } as const;
 
 export type PermissionKey = (typeof PERMISSIONS)[keyof typeof PERMISSIONS];
@@ -46,6 +50,10 @@ export const PERMISSION_DEFINITIONS: Array<{
   { key: PERMISSIONS.PAYMENTS_REFUNDS_MANAGE, module: "payments", description: "Approve, process, and complete refunds" },
   { key: PERMISSIONS.RBAC_USERS_MANAGE, module: "rbac", description: "Manage admin staff accounts and role assignments" },
   { key: PERMISSIONS.AUDIT_READ, module: "audit", description: "View system security and inventory audit logs" },
+  { key: PERMISSIONS.REVIEWS_MODERATE, module: "reviews", description: "Approve or reject customer product reviews" },
+  { key: PERMISSIONS.RETURNS_MANAGE, module: "returns", description: "Review and process customer return/warranty requests" },
+  { key: PERMISSIONS.COUPONS_WRITE, module: "coupons", description: "Create and manage promotional coupons and creator bundles" },
+  { key: PERMISSIONS.ANALYTICS_READ, module: "analytics", description: "View conversion funnel and sales analytics dashboard" },
 ];
 
 export const ROLE_PERMISSIONS: Record<RoleCode, PermissionKey[]> = {
@@ -57,6 +65,7 @@ export const ROLE_PERMISSIONS: Record<RoleCode, PermissionKey[]> = {
     PERMISSIONS.ORDERS_DISPATCH_AND_TRACK,
     PERMISSIONS.ORDERS_CANCEL,
     PERMISSIONS.PAYMENTS_REFUNDS_REQUEST,
+    PERMISSIONS.RETURNS_MANAGE,
   ],
   INVENTORY_MANAGER: [
     PERMISSIONS.CATALOG_READ,
@@ -71,6 +80,8 @@ export const ROLE_PERMISSIONS: Record<RoleCode, PermissionKey[]> = {
   CATALOG_MANAGER: [
     PERMISSIONS.CATALOG_READ,
     PERMISSIONS.CATALOG_WRITE,
+    PERMISSIONS.REVIEWS_MODERATE,
+    PERMISSIONS.COUPONS_WRITE,
   ],
 };
 

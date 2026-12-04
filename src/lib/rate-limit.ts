@@ -3,6 +3,7 @@ interface RateLimitEntry {
   resetAt: number;
 }
 
+const MAX_STORE_ENTRIES = 10_000;
 const store = new Map<string, RateLimitEntry>();
 
 export interface RateLimitResult {
@@ -11,9 +12,17 @@ export interface RateLimitResult {
   retryAfterSeconds: number;
 }
 
+function pruneExpiredEntries(now: number): void {
+  for (const [k, entry] of store.entries()) {
+    if (now >= entry.resetAt) {
+      store.delete(k);
+    }
+  }
+}
+
 /**
- * Sliding-window in-memory rate limiter for single-instance / Node server routes.
- * Note: For multi-replica horizontal scaling, swap the backing Map with Redis.
+ * Bounded sliding-window in-memory rate limiter for single-instance Node servers.
+ * Prunes expired entries and enforces a hard cap to prevent unbounded memory growth.
  */
 export function checkRateLimit(
   key: string,
@@ -24,6 +33,13 @@ export function checkRateLimit(
   const existing = store.get(key);
 
   if (!existing || now >= existing.resetAt) {
+    if (store.size >= MAX_STORE_ENTRIES) {
+      pruneExpiredEntries(now);
+      if (store.size >= MAX_STORE_ENTRIES) {
+        const oldestKey = store.keys().next().value;
+        if (oldestKey) store.delete(oldestKey);
+      }
+    }
     store.set(key, { count: 1, resetAt: now + windowMs });
     return {
       allowed: true,
@@ -50,4 +66,8 @@ export function checkRateLimit(
 
 export function resetRateLimit(key: string): void {
   store.delete(key);
+}
+
+export function getRateLimitStoreSize(): number {
+  return store.size;
 }

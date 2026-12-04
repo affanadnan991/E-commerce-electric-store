@@ -313,7 +313,9 @@ export function AdminCatalogClient({
                 type="url"
                 value={imageUrl}
                 onChange={(e) => setImageUrl(e.target.value)}
-                placeholder="Cloudinary Image URL (optional)"
+                pattern="https://res\.cloudinary\.com/.*\.(jpg|jpeg|png|webp|avif)(\?.*)?"
+                title="Must be an https://res.cloudinary.com/ image URL (.jpg, .png, .webp, .avif)"
+                placeholder="https://res.cloudinary.com/.../image.webp (optional)"
                 className="min-h-[40px] w-full rounded-xl border border-brand-border px-3"
               />
               <button

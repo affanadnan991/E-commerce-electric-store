@@ -66,6 +66,8 @@ model User {
   statusChanges      OrderStatusHistory[]
   processedRefunds   RefundRecord[]
   auditLogs          AuditLog[]
+  moderatedReviews   ProductReview[]        @relation("ModeratedReviews")
+  reviewedReturns    ReturnRequest[]        @relation("ReviewedReturns")
 
   @@index([email])
   @@index([roleId])
@@ -176,6 +178,8 @@ model Product {
   specifications          ProductSpecification[]
   relatedFrom             ProductRelation[]      @relation("ProductRelationsFrom")
   relatedTo               ProductRelation[]      @relation("ProductRelationsTo")
+  reviews                 ProductReview[]
+  analyticsEvents         AnalyticsEvent[]
 
   @@index([slug])
   @@index([categoryId, isPublished])
@@ -204,6 +208,7 @@ model ProductVariant {
   inventoryLedger      InventoryLedger[]
   cartItems            CartItem[]
   orderItems           OrderItem[]
+  bundleItems          ProductBundleItem[]
 
   @@index([productId])
   @@index([sku])
@@ -420,12 +425,13 @@ enum OrderStatusDomain {
 }
 
 model Cart {
-  id           String     @id @default(cuid())
-  sessionToken String     @unique
-  expiresAt    DateTime
-  createdAt    DateTime   @default(now())
-  updatedAt    DateTime   @updatedAt
-  items        CartItem[]
+  id                String     @id @default(cuid())
+  sessionToken      String     @unique
+  appliedCouponCode String?
+  expiresAt         DateTime
+  createdAt         DateTime   @default(now())
+  updatedAt         DateTime   @updatedAt
+  items             CartItem[]
 
   @@index([expiresAt])
 }
@@ -458,6 +464,10 @@ model Order {
   customerStatus        CustomerOrderStatus    @default(PENDING_CONFIRMATION)
   procurementStatus     ProcurementOrderStatus @default(STOCK_CHECK_PENDING)
   subtotalPkr           Int
+  discountPkr           Int                    @default(0)
+  couponId              String?
+  coupon                Coupon?                @relation(fields: [couponId], references: [id], onDelete: SetNull)
+  couponCode            String?
   shippingFeePkr        Int
   totalPkr              Int
   codVerificationStatus CodVerificationStatus  @default(NOT_REQUIRED)
@@ -476,11 +486,14 @@ model Order {
   refunds               RefundRecord[]
   inventoryLedger       InventoryLedger[]
   notifications         NotificationLog[]
+  reviews               ProductReview[]
+  returnRequests        ReturnRequest[]
 
   @@index([orderNumber])
   @@index([customerPhone])
   @@index([customerStatus, createdAt])
   @@index([procurementStatus, createdAt])
+  @@index([couponId])
 }
 
 model OrderItem {
@@ -497,6 +510,7 @@ model OrderItem {
   lineTotalPkr         Int
   fulfillmentSource    FulfillmentSource     @default(UNASSIGNED)
   procurementItem      OrderProcurementItem?
+  returnRequests       ReturnRequest[]
 
   @@index([orderId])
 }
@@ -671,4 +685,142 @@ model AuditLog {
 
   @@index([actorUserId, createdAt])
   @@index([entityType, entityId])
+}
+
+// ============================================================================
+// 6. P1 BUSINESS IMPROVEMENT MODULES (REVIEWS, RETURNS, COUPONS, BUNDLES, ANALYTICS)
+// ============================================================================
+
+enum ReviewStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum ReturnReason {
+  DEFECTIVE
+  WRONG_ITEM
+  DAMAGED_PACKAGING
+  MISSING_ACCESSORIES
+  WARRANTY_CLAIM
+}
+
+enum ReturnRequestStatus {
+  SUBMITTED
+  UNDER_REVIEW
+  APPROVED
+  REJECTED
+  COMPLETED
+}
+
+enum DiscountType {
+  PERCENTAGE
+  FIXED_PKR
+}
+
+enum AnalyticsEventType {
+  PRODUCT_VIEW
+  ADD_TO_CART
+  CHECKOUT_START
+  ORDER_PLACED
+}
+
+model ProductReview {
+  id                String       @id @default(cuid())
+  productId         String
+  product           Product      @relation(fields: [productId], references: [id], onDelete: Cascade)
+  orderId           String
+  order             Order        @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  reviewerName      String
+  reviewerCity      String
+  rating            Int
+  title             String
+  comment           String
+  isVerifiedPurchase Boolean     @default(true)
+  status            ReviewStatus @default(PENDING)
+  moderatedByUserId String?
+  moderatedByUser   User?        @relation("ModeratedReviews", fields: [moderatedByUserId], references: [id], onDelete: SetNull)
+  moderatedAt       DateTime?
+  createdAt         DateTime     @default(now())
+
+  @@unique([orderId, productId])
+  @@index([productId, status])
+}
+
+model ReturnRequest {
+  id               String              @id @default(cuid())
+  requestNumber    String              @unique
+  orderId          String
+  order            Order               @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  orderItemId      String
+  orderItem        OrderItem           @relation(fields: [orderItemId], references: [id], onDelete: Cascade)
+  customerPhone    String
+  reason           ReturnReason
+  description      String
+  status           ReturnRequestStatus @default(SUBMITTED)
+  resolutionNotes  String?
+  reviewedByUserId String?
+  reviewedByUser   User?               @relation("ReviewedReturns", fields: [reviewedByUserId], references: [id], onDelete: SetNull)
+  reviewedAt       DateTime?
+  createdAt        DateTime            @default(now())
+  updatedAt        DateTime            @updatedAt
+
+  @@index([orderId])
+  @@index([status, createdAt])
+}
+
+model Coupon {
+  id                   String       @id @default(cuid())
+  code                 String       @unique
+  description          String?
+  discountType         DiscountType
+  discountValue        Int
+  maxDiscountPkr       Int?
+  minOrderSubtotalPkr  Int          @default(0)
+  usageLimit           Int?
+  usedCount            Int          @default(0)
+  startsAt             DateTime?
+  expiresAt            DateTime?
+  isActive             Boolean      @default(true)
+  createdAt            DateTime     @default(now())
+  orders               Order[]
+
+  @@index([code, isActive])
+}
+
+model ProductBundle {
+  id             String              @id @default(cuid())
+  name           String
+  slug           String              @unique
+  useCase        String
+  description    String
+  bundlePricePkr Int
+  isPublished    Boolean             @default(true)
+  createdAt      DateTime            @default(now())
+  updatedAt      DateTime            @updatedAt
+  items          ProductBundleItem[]
+}
+
+model ProductBundleItem {
+  id        String         @id @default(cuid())
+  bundleId  String
+  bundle    ProductBundle  @relation(fields: [bundleId], references: [id], onDelete: Cascade)
+  variantId String
+  variant   ProductVariant @relation(fields: [variantId], references: [id], onDelete: Cascade)
+  quantity  Int            @default(1)
+
+  @@unique([bundleId, variantId])
+}
+
+model AnalyticsEvent {
+  id           String             @id @default(cuid())
+  eventType    AnalyticsEventType
+  productId    String?
+  product      Product?           @relation(fields: [productId], references: [id], onDelete: SetNull)
+  sessionToken String?
+  metadata     Json?
+  createdAt    DateTime           @default(now())
+
+  @@index([eventType, createdAt])
+  @@index([productId])
 }

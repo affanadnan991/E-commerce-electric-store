@@ -1,20 +1,30 @@
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { AlertTriangle, CheckCircle2, Clock } from "lucide-react";
 import { brandConfig, formatPkr } from "@/config/brand.config";
 import { buildOrderWhatsAppTemplate, buildWhatsAppClickToChatUrl } from "@/modules/notifications/notifications.service";
+import { verifyOrderConfirmationToken } from "@/modules/orders/confirmation-token";
 import { getOrderConfirmationByNumber } from "@/modules/orders/order-lookup.service";
 
 export const dynamic = "force-dynamic";
 
 interface OrderConfirmationPageProps {
   params: Promise<{ orderNumber: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
 }
 
 export default async function OrderConfirmationPage({
   params,
+  searchParams,
 }: OrderConfirmationPageProps) {
   const { orderNumber } = await params;
+  const sp = await searchParams;
+  const token = Array.isArray(sp.t) ? sp.t[0] : sp.t;
+
+  if (!verifyOrderConfirmationToken(orderNumber, token)) {
+    redirect(`/orders/lookup?order=${encodeURIComponent(orderNumber)}`);
+  }
+
   const order = await getOrderConfirmationByNumber(orderNumber);
   if (!order) {
     notFound();

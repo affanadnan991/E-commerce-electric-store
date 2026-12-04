@@ -30,12 +30,20 @@ export function SandboxPayClient({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ transactionId, outcome }),
       });
-      const data = (await res.json().catch(() => ({}))) as { error?: string };
+      const data = (await res.json().catch(() => ({}))) as {
+        confirmationToken?: string;
+        error?: string;
+      };
       if (!res.ok) {
         setError(data.error ?? "Payment verification failed.");
         return;
       }
-      router.push(`/orders/confirmation/${encodeURIComponent(orderNumber)}`);
+      const tokenQuery = data.confirmationToken
+        ? `?t=${encodeURIComponent(data.confirmationToken)}`
+        : "";
+      router.push(
+        `/orders/confirmation/${encodeURIComponent(orderNumber)}${tokenQuery}`
+      );
       router.refresh();
     } catch {
       setError("Network error while contacting payment verifier.");

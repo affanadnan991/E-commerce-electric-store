@@ -14,6 +14,7 @@ import { brandConfig, formatPkr } from "@/config/brand.config";
 import { ProductDetailDTO } from "@/modules/catalog/catalog.types";
 import { AvailabilityBadge } from "./AvailabilityBadge";
 import { CategoryVisual } from "./CategoryVisual";
+import { CompareToggleButton } from "./CompareToggleButton";
 import { ProductCard } from "./ProductCard";
 
 interface ProductDetailClientProps {
@@ -179,27 +180,22 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
             )}
           </div>
 
-          {/* Honest Availability Explanation */}
+          {/* Customer-Facing Availability & Dispatch Info */}
           <div className="mt-4 rounded-xl border border-brand-border bg-slate-50 p-3.5 text-xs leading-relaxed text-brand-ink">
-            {selectedVariant.availabilitySource === "CLIENT_PHYSICAL" && (
+            {selectedVariant.availabilityStatus === "AVAILABLE_TO_ORDER" && (
               <p>
-                <strong>In Stock:</strong> Physically ready at our fulfillment desk ({selectedVariant.availablePhysicalQty} unit
-                {selectedVariant.availablePhysicalQty === 1 ? "" : "s"} available). Dispatches fastest.
+                <strong>Available to Order:</strong> Quality-checked before dispatch. Estimated delivery{" "}
+                {product.deliveryEstimateMinDays}–{product.deliveryEstimateMaxDays} working days nationwide.
               </p>
             )}
-            {selectedVariant.availabilitySource === "SUPPLIER_VERIFIED" && (
-              <p>
-                <strong>Available to Order:</strong> Recently confirmed with our verified distributor. Procured & quality-checked before dispatch ({product.deliveryEstimateMinDays}–{product.deliveryEstimateMaxDays} working days).
-              </p>
-            )}
-            {selectedVariant.availabilitySource === "PENDING_VERIFICATION" && (
+            {selectedVariant.availabilityStatus === "AVAILABILITY_PENDING" && (
               <p className="text-amber-900">
-                <strong>Availability Pending (COD Only):</strong> Supplier stock confirmation has expired or is pending manual check. You can place a Cash on Delivery order — we confirm stock before dispatch (online prepayment disabled until verified).
+                <strong>Cash on Delivery Available:</strong> Order availability is confirmed by our team prior to dispatch.
               </p>
             )}
             {selectedVariant.availabilityStatus === "OUT_OF_STOCK" && (
               <p className="text-slate-600">
-                <strong>Currently Out of Stock:</strong> Unavailable at both our warehouse and active suppliers. Use WhatsApp below to request restock timing.
+                <strong>Currently Out of Stock:</strong> Contact us on WhatsApp below for restock updates.
               </p>
             )}
           </div>
@@ -255,6 +251,14 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
             >
               Ask on WhatsApp
             </a>
+          </div>
+
+          <div className="mt-3 max-w-[200px]">
+            <CompareToggleButton
+              productId={product.id}
+              productName={product.name}
+              productSlug={product.slug}
+            />
           </div>
 
           {cartError && (

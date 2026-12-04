@@ -3,15 +3,18 @@ const MUTATING_METHODS = new Set(["POST", "PUT", "PATCH", "DELETE"]);
 export interface CsrfCheckInput {
   method: string;
   pathname: string;
-  hostHeader: string | null;
   originHeader: string | null;
   refererHeader: string | null;
+  secFetchSiteHeader?: string | null;
   appUrl?: string;
+  nodeEnv?: string;
 }
 
 /**
- * Validates same-origin CSRF protection for mutating browser API requests.
- * Payment gateway webhooks are exempt because they are authenticated via HMAC signatures.
+ * Validates same-origin CSRF protection for mutating API requests.
+ * - Never trusts client-supplied `Host` headers.
+ * - Rejects requests missing Origin/Referer unless `Sec-Fetch-Site: same-origin` is present.
+ * - Exempts `/api/payments/webhook/*` which authenticate via HMAC signatures.
  */
 export function isSameOriginMutationRequest(input: CsrfCheckInput): boolean {
   if (!MUTATING_METHODS.has(input.method.toUpperCase())) {
@@ -24,18 +27,18 @@ export function isSameOriginMutationRequest(input: CsrfCheckInput): boolean {
   }
 
   const allowedHosts = new Set<string>();
-  if (input.hostHeader) {
-    allowedHosts.add(input.hostHeader.toLowerCase());
-  }
-  if (input.appUrl) {
-    try {
-      allowedHosts.add(new URL(input.appUrl).host.toLowerCase());
-    } catch {
-      // Ignore malformed APP_URL
-    }
+  const envUrl = input.appUrl ?? "http://localhost:3000";
+  try {
+    allowedHosts.add(new URL(envUrl).host.toLowerCase());
+  } catch {
+    return false;
   }
 
-  // Same-origin check via Origin header
+  if (input.nodeEnv !== "production") {
+    allowedHosts.add("localhost:3000");
+    allowedHosts.add("127.0.0.1:3000");
+  }
+
   if (input.originHeader) {
     try {
       const originHost = new URL(input.originHeader).host.toLowerCase();
@@ -45,7 +48,6 @@ export function isSameOriginMutationRequest(input: CsrfCheckInput): boolean {
     }
   }
 
-  // Fallback to Referer when Origin is absent
   if (input.refererHeader) {
     try {
       const refererHost = new URL(input.refererHeader).host.toLowerCase();
@@ -55,6 +57,6 @@ export function isSameOriginMutationRequest(input: CsrfCheckInput): boolean {
     }
   }
 
-  // Allow non-browser / server-to-server calls without Origin/Referer when Host is valid
-  return allowedHosts.size > 0;
+  // Only allow missing Origin/Referer when browser explicitly asserts Sec-Fetch-Site: same-origin
+  return input.secFetchSiteHeader?.toLowerCase() === "same-origin";
 }

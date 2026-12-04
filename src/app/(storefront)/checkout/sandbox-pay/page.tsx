@@ -1,3 +1,4 @@
+import { notFound } from "next/navigation";
 import { SandboxPayClient } from "@/components/storefront/SandboxPayClient";
 
 export const dynamic = "force-dynamic";
@@ -9,6 +10,10 @@ interface SandboxPayPageProps {
 export default async function SandboxPayPage({
   searchParams,
 }: SandboxPayPageProps) {
+  if (process.env.NODE_ENV === "production") {
+    notFound();
+  }
+
   const sp = await searchParams;
   const tx = Array.isArray(sp.tx) ? sp.tx[0] : sp.tx ?? "";
   const order = Array.isArray(sp.order) ? sp.order[0] : sp.order ?? "";

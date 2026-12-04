@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { brandConfig } from "@/config/brand.config";
+import { trackAnalyticsEvent } from "@/modules/analytics/analytics.service";
 import { getProductDetailBySlug } from "@/modules/catalog/catalog.service";
+import { getApprovedProductReviews } from "@/modules/reviews/reviews.service";
 import { ProductDetailClient } from "@/components/storefront/ProductDetailClient";
+import { ProductReviewsSection } from "@/components/storefront/ProductReviewsSection";
 
 export const dynamic = "force-dynamic";
 
@@ -33,6 +36,14 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
   const defaultVariant =
     product.variants.find((v) => v.isDefault) ?? product.variants[0];
 
+  const [reviewData] = await Promise.all([
+    getApprovedProductReviews(product.id),
+    trackAnalyticsEvent({
+      eventType: "PRODUCT_VIEW",
+      productId: product.id,
+    }),
+  ]);
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Product",
@@ -62,6 +73,14 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <ProductDetailClient product={product} />
+      <div className="mx-auto max-w-6xl px-4 pb-12 sm:px-6">
+        <ProductReviewsSection
+          productId={product.id}
+          initialReviews={reviewData.reviews}
+          initialAverageRating={reviewData.averageRating}
+          initialTotalCount={reviewData.totalCount}
+        />
+      </div>
     </>
   );
 }

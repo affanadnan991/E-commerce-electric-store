@@ -102,6 +102,7 @@ export function CheckoutClient({
 
       const data = (await res.json().catch(() => ({}))) as {
         orderNumber?: string;
+        confirmationToken?: string;
         paymentRedirectUrl?: string | null;
         error?: string;
         fieldErrors?: Record<string, string[]>;
@@ -122,7 +123,12 @@ export function CheckoutClient({
         return;
       }
 
-      router.push(`/orders/confirmation/${encodeURIComponent(data.orderNumber!)}`);
+      const tokenQuery = data.confirmationToken
+        ? `?t=${encodeURIComponent(data.confirmationToken)}`
+        : "";
+      router.push(
+        `/orders/confirmation/${encodeURIComponent(data.orderNumber!)}${tokenQuery}`
+      );
     } catch {
       setError("Network error while submitting your order. Your entered details are safe — please try again.");
     } finally {
@@ -406,6 +412,12 @@ export function CheckoutClient({
                 {formatPkr(cart.subtotalPkr)}
               </dd>
             </div>
+            {cart.discountPkr > 0 && (
+              <div className="flex justify-between text-emerald-700">
+                <dt>Promo Discount ({cart.appliedCouponCode})</dt>
+                <dd className="font-semibold">- {formatPkr(cart.discountPkr)}</dd>
+              </div>
+            )}
             <div className="flex justify-between">
               <dt className="flex items-center gap-1.5 text-brand-ink-muted">
                 <Truck className="h-3.5 w-3.5" />

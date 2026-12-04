@@ -123,6 +123,9 @@ export function getPaymentGatewayAdapter(
 
   switch (selected) {
     case "SANDBOX":
+      if (process.env.NODE_ENV === "production") {
+        throw new Error("SANDBOX payment gateway is disabled in production.");
+      }
       return new SandboxPaymentAdapter();
     case "SAFEPAY":
     case "PAYFAST":

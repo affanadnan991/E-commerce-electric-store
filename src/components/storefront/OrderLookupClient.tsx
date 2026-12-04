@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { CreditCard, PackageCheck, Search } from "lucide-react";
@@ -199,6 +200,20 @@ export function OrderLookupClient({
           {order.cancelledReason && (
             <div className="mt-4 rounded-xl border border-rose-200 bg-rose-50 p-3.5 text-xs text-rose-800">
               <strong>Cancellation Note:</strong> {order.cancelledReason}
+            </div>
+          )}
+
+          {order.customerStatus === "DELIVERED" && (
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs">
+              <span className="text-brand-ink-muted">
+                Need help with a defect or warranty claim on this delivered order?
+              </span>
+              <Link
+                href="/returns"
+                className="font-semibold text-brand-primary hover:underline"
+              >
+                Open Return & Warranty Portal →
+              </Link>
             </div>
           )}
 

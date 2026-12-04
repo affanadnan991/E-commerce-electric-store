@@ -5,6 +5,7 @@ import {
   requirePermission,
 } from "@/modules/rbac/guard";
 import { PERMISSIONS } from "@/modules/rbac/permissions";
+import { isTrustedCloudinaryUrl } from "@/lib/cloudinary";
 import {
   createAdminProduct,
   getAdminCatalogData,
@@ -46,7 +47,15 @@ const catalogActionSchema = z.discriminatedUnion("action", [
     physicalStockQty: z.coerce.number().int().min(0).default(0),
     supplierId: z.string().optional(),
     purchaseCostPkr: z.coerce.number().int().min(0).optional(),
-    imageUrl: z.string().url().optional().or(z.literal("")),
+    imageUrl: z
+      .string()
+      .trim()
+      .refine(
+        isTrustedCloudinaryUrl,
+        "Image URL must be an HTTPS res.cloudinary.com image (.jpg, .png, .webp, .avif)."
+      )
+      .optional()
+      .or(z.literal("")),
     isPublished: z.boolean().default(true),
   }),
   z.object({

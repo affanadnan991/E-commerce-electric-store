@@ -288,10 +288,22 @@ export function StoreHeader({ categories }: StoreHeaderProps) {
             </Link>
           ))}
           <Link
-            href="/products?useCase=YOUTUBE"
+            href="/bundles"
             className="whitespace-nowrap rounded-lg bg-blue-50 px-3 py-1.5 text-xs font-semibold text-brand-primary hover:bg-blue-100"
           >
-            Creator Setups
+            Creator Bundles
+          </Link>
+          <Link
+            href="/compare"
+            className="whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-medium text-brand-ink-muted transition hover:bg-slate-100 hover:text-brand-ink"
+          >
+            Compare
+          </Link>
+          <Link
+            href="/returns"
+            className="whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-medium text-brand-ink-muted transition hover:bg-slate-100 hover:text-brand-ink"
+          >
+            Returns
           </Link>
         </nav>
       </div>
@@ -327,11 +339,25 @@ export function StoreHeader({ categories }: StoreHeaderProps) {
                 All Products
               </Link>
               <Link
-                href="/products?useCase=YOUTUBE"
+                href="/bundles"
                 onClick={() => setMobileMenuOpen(false)}
                 className="flex min-h-[44px] items-center rounded-xl px-3 text-sm font-semibold text-brand-primary hover:bg-blue-50"
               >
-                Creator & Streamer Gear
+                Creator & Gaming Bundles
+              </Link>
+              <Link
+                href="/compare"
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex min-h-[44px] items-center rounded-xl px-3 text-sm font-medium text-brand-ink hover:bg-slate-100"
+              >
+                Compare Products
+              </Link>
+              <Link
+                href="/returns"
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex min-h-[44px] items-center rounded-xl px-3 text-sm font-medium text-brand-ink hover:bg-slate-100"
+              >
+                Returns & Warranty
               </Link>
               <p className="px-3 pt-3 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
                 Categories

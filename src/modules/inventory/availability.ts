@@ -73,7 +73,7 @@ export function computeVariantAvailability(
   if (input.availabilityOverride === "FORCE_PENDING") {
     return {
       status: "AVAILABILITY_PENDING",
-      label: "Availability Pending",
+      label: "Available to Order (COD)",
       canPurchase: true,
       allowOnlinePrepayment: false,
       source: "PENDING_VERIFICATION",
@@ -86,7 +86,7 @@ export function computeVariantAvailability(
   if (availablePhysicalQty > 0) {
     return {
       status: "AVAILABLE_TO_ORDER",
-      label: "In Stock — Ready to Dispatch",
+      label: "Available to Order",
       canPurchase: true,
       allowOnlinePrepayment: true,
       source: "CLIENT_PHYSICAL",
@@ -131,7 +131,7 @@ export function computeVariantAvailability(
   if (hasExpiredConfirmation || hasUnconfirmedSupplier) {
     return {
       status: "AVAILABILITY_PENDING",
-      label: "Availability Pending (COD Only)",
+      label: "Available to Order (COD)",
       canPurchase: true,
       allowOnlinePrepayment: false,
       source: "PENDING_VERIFICATION",

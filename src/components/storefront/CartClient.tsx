@@ -15,7 +15,48 @@ interface CartClientProps {
 export function CartClient({ initialCart }: CartClientProps) {
   const [cart, setCart] = useState<CartSummaryDTO>(initialCart);
   const [busyVariantId, setBusyVariantId] = useState<string | null>(null);
+  const [couponInput, setCouponInput] = useState(initialCart.appliedCouponCode ?? "");
+  const [couponBusy, setCouponBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  async function applyCoupon(e: React.FormEvent) {
+    e.preventDefault();
+    if (!couponInput.trim() || couponBusy) return;
+    setCouponBusy(true);
+    setError(null);
+    try {
+      const res = await fetch("/api/storefront/cart/coupon", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ code: couponInput }),
+      });
+      const data = (await res.json().catch(() => ({}))) as {
+        cart?: CartSummaryDTO;
+        error?: string;
+      };
+      if (!res.ok || !data.cart) {
+        setError(data.error ?? "Invalid coupon code.");
+        return;
+      }
+      setCart(data.cart);
+    } finally {
+      setCouponBusy(false);
+    }
+  }
+
+  async function removeCoupon() {
+    setCouponBusy(true);
+    try {
+      const res = await fetch("/api/storefront/cart/coupon", { method: "DELETE" });
+      const data = (await res.json().catch(() => ({}))) as { cart?: CartSummaryDTO };
+      if (data.cart) {
+        setCart(data.cart);
+        setCouponInput("");
+      }
+    } finally {
+      setCouponBusy(false);
+    }
+  }
 
   async function updateQty(variantId: string, nextQty: number) {
     setBusyVariantId(variantId);
@@ -200,6 +241,39 @@ export function CartClient({ initialCart }: CartClientProps) {
             </p>
           )}
 
+          {/* Promo Coupon Box */}
+          <form onSubmit={applyCoupon} className="mt-4 flex gap-2">
+            <input
+              type="text"
+              value={couponInput}
+              onChange={(e) => setCouponInput(e.target.value)}
+              placeholder="Promo code (e.g. CREATOR10)"
+              aria-label="Coupon code"
+              className="min-h-[40px] flex-1 rounded-xl border border-brand-border px-3 text-xs uppercase outline-none focus:border-brand-primary"
+            />
+            {cart.appliedCouponCode ? (
+              <button
+                type="button"
+                disabled={couponBusy}
+                onClick={removeCoupon}
+                className="min-h-[40px] rounded-xl border border-rose-200 px-3 text-xs font-semibold text-rose-600"
+              >
+                Remove
+              </button>
+            ) : (
+              <button
+                type="submit"
+                disabled={couponBusy || !couponInput.trim()}
+                className="min-h-[40px] rounded-xl bg-slate-900 px-3.5 text-xs font-semibold text-white disabled:opacity-50"
+              >
+                Apply
+              </button>
+            )}
+          </form>
+          {cart.couponError && (
+            <p className="mt-1.5 text-xs text-rose-600">{cart.couponError}</p>
+          )}
+
           <dl className="mt-4 space-y-2.5 border-t border-slate-100 pt-4 text-sm">
             <div className="flex justify-between">
               <dt className="text-brand-ink-muted">Subtotal</dt>
@@ -207,6 +281,12 @@ export function CartClient({ initialCart }: CartClientProps) {
                 {formatPkr(cart.subtotalPkr)}
               </dd>
             </div>
+            {cart.discountPkr > 0 && (
+              <div className="flex justify-between text-emerald-700">
+                <dt>Discount ({cart.appliedCouponCode})</dt>
+                <dd className="font-semibold">- {formatPkr(cart.discountPkr)}</dd>
+              </div>
+            )}
             <div className="flex justify-between">
               <dt className="text-brand-ink-muted">Delivery Fee</dt>
               <dd className="font-semibold text-brand-ink">

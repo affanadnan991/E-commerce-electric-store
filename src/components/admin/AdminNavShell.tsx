@@ -6,7 +6,16 @@ import { LogoutButton } from "./LogoutButton";
 
 interface AdminNavShellProps {
   user: AuthenticatedUser;
-  activeTab: "overview" | "orders" | "inventory" | "catalog" | "users";
+  activeTab:
+    | "overview"
+    | "orders"
+    | "inventory"
+    | "catalog"
+    | "returns"
+    | "reviews"
+    | "marketing"
+    | "analytics"
+    | "users";
   children: React.ReactNode;
 }
 
@@ -34,6 +43,30 @@ const NAV_ITEMS: Array<{
     label: "Catalog",
     href: "/admin/catalog",
     permission: PERMISSIONS.CATALOG_READ,
+  },
+  {
+    id: "returns",
+    label: "Returns",
+    href: "/admin/returns",
+    permission: PERMISSIONS.RETURNS_MANAGE,
+  },
+  {
+    id: "reviews",
+    label: "Reviews",
+    href: "/admin/reviews",
+    permission: PERMISSIONS.REVIEWS_MODERATE,
+  },
+  {
+    id: "marketing",
+    label: "Coupons & Bundles",
+    href: "/admin/marketing",
+    permission: PERMISSIONS.COUPONS_WRITE,
+  },
+  {
+    id: "analytics",
+    label: "Analytics",
+    href: "/admin/analytics",
+    permission: PERMISSIONS.ANALYTICS_READ,
   },
   {
     id: "users",

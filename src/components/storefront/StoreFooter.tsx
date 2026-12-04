@@ -68,6 +68,18 @@ export function StoreFooter({ categories }: StoreFooterProps) {
               Track Order
             </Link>
             <Link
+              href="/returns"
+              className="inline-flex min-h-[40px] items-center rounded-xl border border-brand-border px-4 text-xs font-medium text-brand-ink hover:bg-slate-50"
+            >
+              Returns & Warranty
+            </Link>
+            <Link
+              href="/bundles"
+              className="inline-flex min-h-[40px] items-center rounded-xl border border-brand-border px-4 text-xs font-medium text-brand-ink hover:bg-slate-50"
+            >
+              Setup Bundles
+            </Link>
+            <Link
               href="/admin/login"
               className="inline-flex min-h-[40px] items-center rounded-xl border border-brand-border px-4 text-xs font-medium text-brand-ink hover:bg-slate-50"
             >
