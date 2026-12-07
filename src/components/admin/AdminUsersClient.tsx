@@ -88,14 +88,14 @@ export function AdminUsersClient({
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         <section className="rounded-2xl border border-brand-border bg-brand-surface p-5 lg:col-span-7">
           <h2 className="text-sm font-bold text-brand-ink">Staff Accounts</h2>
-          <ul className="mt-3 divide-y divide-slate-100 text-xs">
+          <ul className="mt-3 divide-y divide-white/10 text-xs">
             {users.map((u) => (
               <li key={u.id} className="flex items-center justify-between py-2.5">
                 <div>
                   <p className="font-semibold text-brand-ink">{u.name}</p>
                   <p className="text-brand-ink-muted">{u.email}</p>
                 </div>
-                <span className="rounded-full bg-blue-50 px-2.5 py-0.5 font-semibold text-brand-primary">
+                <span className="rounded-full bg-[#d926a9]/15 px-2.5 py-0.5 font-semibold text-brand-primary">
                   {u.role.code}
                 </span>
               </li>
@@ -134,7 +134,7 @@ export function AdminUsersClient({
             <select
               value={roleCode}
               onChange={(e) => setRoleCode(e.target.value)}
-              className="min-h-[40px] w-full rounded-xl border border-brand-border bg-white px-3"
+              className="min-h-[40px] w-full rounded-xl border border-brand-border bg-[#131317] px-3"
             >
               <option value="ORDER_MANAGER">Order Manager</option>
               <option value="INVENTORY_MANAGER">Procurement & Inventory Manager</option>
@@ -156,7 +156,7 @@ export function AdminUsersClient({
         <h2 className="text-sm font-bold text-brand-ink">Recent Security & Ops Audit Log</h2>
         <div className="mt-3 overflow-x-auto">
           <table className="w-full min-w-[600px] text-left text-xs">
-            <thead className="border-b border-slate-100 text-slate-500">
+            <thead className="border-b border-white/10 text-slate-500">
               <tr>
                 <th className="py-2 pr-3">Action</th>
                 <th className="py-2 pr-3">Entity</th>
@@ -164,7 +164,7 @@ export function AdminUsersClient({
                 <th className="py-2 pr-3">Timestamp</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-white/10">
               {auditLogs.map((log) => (
                 <tr key={log.id}>
                   <td className="py-2 pr-3 font-mono font-semibold">{log.action}</td>

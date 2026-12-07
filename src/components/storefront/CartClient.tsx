@@ -92,7 +92,7 @@ export function CartClient({ initialCart }: CartClientProps) {
     return (
       <div className="mx-auto max-w-3xl px-4 py-12 text-center sm:px-6">
         <div className="rounded-2xl border border-brand-border bg-brand-surface p-8">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-100 text-brand-primary">
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-[#d926a9]/30 bg-[#d926a9]/10 text-[#f472b6]">
             <ShoppingBag className="h-7 w-7" />
           </div>
           <h1 className="mt-4 text-xl font-bold text-brand-ink">
@@ -153,7 +153,7 @@ export function CartClient({ initialCart }: CartClientProps) {
             >
               <Link
                 href={`/products/${item.productSlug}`}
-                className="relative h-24 w-full shrink-0 overflow-hidden rounded-xl border border-slate-100 bg-slate-50 sm:h-24 sm:w-24"
+                className="relative h-24 w-full shrink-0 overflow-hidden rounded-xl border border-white/10 bg-[#131317] sm:h-24 sm:w-24"
               >
                 <CategoryVisual
                   imageUrl={item.primaryImageUrl}
@@ -188,17 +188,17 @@ export function CartClient({ initialCart }: CartClientProps) {
                 </div>
 
                 <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
-                  <div className="inline-flex items-center rounded-xl border border-brand-border bg-slate-50">
+                  <div className="inline-flex items-center rounded-xl border border-white/10 bg-[#131317]">
                     <button
                       type="button"
                       disabled={busyVariantId === item.variantId}
                       onClick={() => updateQty(item.variantId, item.quantity - 1)}
                       aria-label="Decrease quantity"
-                      className="flex h-10 w-10 items-center justify-center text-brand-ink hover:bg-slate-200/60"
+                      className="flex h-10 w-10 items-center justify-center text-white hover:bg-white/10"
                     >
                       <Minus className="h-3.5 w-3.5" />
                     </button>
-                    <span className="min-w-[32px] text-center text-sm font-semibold text-brand-ink">
+                    <span className="min-w-[32px] text-center text-sm font-semibold text-white">
                       {item.quantity}
                     </span>
                     <button
@@ -206,7 +206,7 @@ export function CartClient({ initialCart }: CartClientProps) {
                       disabled={busyVariantId === item.variantId || item.quantity >= 20}
                       onClick={() => updateQty(item.variantId, item.quantity + 1)}
                       aria-label="Increase quantity"
-                      className="flex h-10 w-10 items-center justify-center text-brand-ink hover:bg-slate-200/60"
+                      className="flex h-10 w-10 items-center justify-center text-white hover:bg-white/10"
                     >
                       <Plus className="h-3.5 w-3.5" />
                     </button>
@@ -232,11 +232,11 @@ export function CartClient({ initialCart }: CartClientProps) {
           <h2 className="text-base font-bold text-brand-ink">Order Summary</h2>
 
           {remainingForFreeShipping > 0 ? (
-            <p className="mt-2 rounded-xl bg-blue-50 px-3 py-2 text-xs text-brand-primary">
+            <p className="mt-2 rounded-xl border border-[#d926a9]/30 bg-[#d926a9]/10 px-3 py-2 text-xs text-[#f472b6]">
               Add {formatPkr(remainingForFreeShipping)} more to unlock free nationwide shipping!
             </p>
           ) : (
-            <p className="mt-2 rounded-xl bg-emerald-50 px-3 py-2 text-xs font-medium text-emerald-700">
+            <p className="mt-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-xs font-medium text-emerald-300">
               You unlocked free nationwide delivery!
             </p>
           )}
@@ -249,7 +249,7 @@ export function CartClient({ initialCart }: CartClientProps) {
               onChange={(e) => setCouponInput(e.target.value)}
               placeholder="Promo code (e.g. CREATOR10)"
               aria-label="Coupon code"
-              className="min-h-[40px] flex-1 rounded-xl border border-brand-border px-3 text-xs uppercase outline-none focus:border-brand-primary"
+              className="min-h-[40px] flex-1 rounded-xl border border-white/10 bg-[#131317] px-3 text-xs uppercase text-white placeholder-gray-500 outline-none focus:border-[#d926a9]"
             />
             {cart.appliedCouponCode ? (
               <button

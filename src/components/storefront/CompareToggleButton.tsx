@@ -69,10 +69,10 @@ export function CompareToggleButton({
     <button
       type="button"
       onClick={toggle}
-      className={`inline-flex min-h-[32px] w-full items-center justify-center gap-1.5 rounded-lg text-xs font-medium transition ${
+      className={`inline-flex min-h-[34px] w-full items-center justify-center gap-1.5 rounded-lg text-xs font-medium transition ${
         selected
-          ? "bg-blue-50 font-semibold text-brand-primary"
-          : "text-brand-ink-muted hover:bg-slate-100 hover:text-brand-ink"
+          ? "bg-[#d926a9]/15 font-semibold text-[#f472b6]"
+          : "text-gray-400 hover:bg-white/5 hover:text-white"
       }`}
     >
       <GitCompareArrows className="h-3.5 w-3.5" />

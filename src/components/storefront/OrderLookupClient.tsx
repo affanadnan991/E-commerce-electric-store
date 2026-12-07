@@ -133,7 +133,7 @@ export function OrderLookupClient({
             onChange={(e) => setOrderNumber(e.target.value)}
             placeholder="ORD-20261126-XXXX"
             aria-label="Order Number"
-            className="min-h-[44px] rounded-xl border border-brand-border px-3.5 text-sm uppercase outline-none focus:border-brand-primary"
+            className="min-h-[44px] rounded-xl border border-white/10 bg-[#131317] px-3.5 text-sm uppercase text-white placeholder-gray-500 outline-none focus:border-[#d926a9]"
           />
           <input
             type="tel"
@@ -142,7 +142,7 @@ export function OrderLookupClient({
             onChange={(e) => setPhone(e.target.value)}
             placeholder="03001234567"
             aria-label="Phone Number"
-            className="min-h-[44px] rounded-xl border border-brand-border px-3.5 text-sm outline-none focus:border-brand-primary"
+            className="min-h-[44px] rounded-xl border border-white/10 bg-[#131317] px-3.5 text-sm text-white placeholder-gray-500 outline-none focus:border-[#d926a9]"
           />
           <button
             type="submit"
@@ -204,7 +204,7 @@ export function OrderLookupClient({
           )}
 
           {order.customerStatus === "DELIVERED" && (
-            <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs">
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/10 bg-[#131317] p-3.5 text-xs">
               <span className="text-brand-ink-muted">
                 Need help with a defect or warranty claim on this delivered order?
               </span>
@@ -225,8 +225,8 @@ export function OrderLookupClient({
                   key={step}
                   className={`rounded-lg px-1 py-2 ${
                     idx <= activeStepIndex
-                      ? "bg-blue-50 text-brand-primary"
-                      : "bg-slate-100 text-slate-400"
+                      ? "bg-[#d926a9]/20 text-[#f472b6]"
+                      : "bg-white/10 text-gray-400"
                   }`}
                 >
                   {step.replaceAll("_", " ")}
@@ -237,7 +237,7 @@ export function OrderLookupClient({
 
           {/* Courier / Tracking */}
           {order.trackingNumber && (
-            <div className="mt-5 flex items-center gap-3 rounded-xl border border-blue-200 bg-blue-50/70 p-4 text-xs">
+            <div className="mt-5 flex items-center gap-3 rounded-xl border border-[#d926a9]/35 bg-[#d926a9]/10 p-4 text-xs">
               <PackageCheck className="h-5 w-5 shrink-0 text-brand-primary" />
               <div>
                 <p className="font-bold text-brand-ink">

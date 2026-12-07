@@ -90,13 +90,13 @@ export default async function AdminAnalyticsPage() {
             Customer Conversion Funnel
           </h2>
           <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
-            <div className="rounded-xl bg-slate-50 p-4">
+            <div className="rounded-xl bg-[#16161b] p-4">
               <p className="text-xs text-brand-ink-muted">Product Views</p>
               <p className="mt-1 text-2xl font-extrabold text-brand-ink">
                 {data.funnel.productViews}
               </p>
             </div>
-            <div className="rounded-xl bg-blue-50/70 p-4">
+            <div className="rounded-xl bg-[#d926a9]/15/70 p-4">
               <p className="text-xs text-brand-ink-muted">Add to Cart</p>
               <p className="mt-1 text-2xl font-extrabold text-brand-primary">
                 {data.funnel.addToCarts}
@@ -105,7 +105,7 @@ export default async function AdminAnalyticsPage() {
                 {pct(data.funnel.addToCarts, data.funnel.productViews)} of views
               </p>
             </div>
-            <div className="rounded-xl bg-blue-50 p-4">
+            <div className="rounded-xl bg-[#d926a9]/15 p-4">
               <p className="text-xs text-brand-ink-muted">Checkout Starts</p>
               <p className="mt-1 text-2xl font-extrabold text-brand-primary">
                 {data.funnel.checkoutStarts}
@@ -133,7 +133,7 @@ export default async function AdminAnalyticsPage() {
           </h2>
           <div className="mt-3 overflow-x-auto">
             <table className="w-full min-w-[480px] text-left text-xs">
-              <thead className="border-b border-slate-100 text-slate-500">
+              <thead className="border-b border-white/10 text-slate-500">
                 <tr>
                   <th className="py-2 pr-3">SKU</th>
                   <th className="py-2 pr-3">Product</th>
@@ -141,7 +141,7 @@ export default async function AdminAnalyticsPage() {
                   <th className="py-2 pr-3 text-right">Gross Revenue</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-white/10">
                 {data.topProducts.map((p) => (
                   <tr key={p.sku}>
                     <td className="py-2.5 pr-3 font-mono">{p.sku}</td>

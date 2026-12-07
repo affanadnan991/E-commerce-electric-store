@@ -97,7 +97,7 @@ export function AdminReturnsClient({
                     {formatPkr(r.orderItem.lineTotalPkr)}
                   </p>
                 </div>
-                <span className="rounded-full bg-slate-100 px-3 py-1 font-semibold text-brand-ink">
+                <span className="rounded-full bg-[#202028] px-3 py-1 font-semibold text-brand-ink">
                   {r.status}
                 </span>
               </div>
@@ -107,7 +107,7 @@ export function AdminReturnsClient({
               </p>
               <p className="mt-1 text-brand-ink-muted">{r.description}</p>
 
-              <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-3">
+              <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-white/10 pt-3">
                 <input
                   type="text"
                   value={notes[r.id] ?? r.resolutionNotes ?? ""}
@@ -124,7 +124,7 @@ export function AdminReturnsClient({
                       type="button"
                       disabled={busyId === r.id}
                       onClick={() => updateStatus(r.id, st)}
-                      className="min-h-[36px] rounded-lg border border-brand-border bg-white px-3 font-semibold hover:bg-slate-100 disabled:opacity-50"
+                      className="min-h-[36px] rounded-lg border border-brand-border bg-[#131317] px-3 font-semibold hover:bg-[#202028] disabled:opacity-50"
                     >
                       {st.replaceAll("_", " ")}
                     </button>

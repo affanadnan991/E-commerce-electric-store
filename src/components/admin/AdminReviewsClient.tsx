@@ -65,7 +65,7 @@ export function AdminReviewsClient({ reviews }: { reviews: AdminReviewRow[] }) {
                     {r.reviewerName} ({r.reviewerCity}) · Order {r.order.orderNumber}
                   </p>
                 </div>
-                <span className="rounded-full bg-slate-100 px-3 py-1 font-semibold">
+                <span className="rounded-full bg-[#202028] px-3 py-1 font-semibold">
                   {r.status}
                 </span>
               </div>

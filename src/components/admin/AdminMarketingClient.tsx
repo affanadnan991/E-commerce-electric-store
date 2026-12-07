@@ -157,7 +157,7 @@ export function AdminMarketingClient({
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         <section className="rounded-2xl border border-brand-border bg-brand-surface p-5 lg:col-span-7">
           <h2 className="text-sm font-bold text-brand-ink">Active & Past Coupons</h2>
-          <ul className="mt-3 divide-y divide-slate-100 text-xs">
+          <ul className="mt-3 divide-y divide-white/10 text-xs">
             {coupons.map((c) => (
               <li key={c.id} className="flex items-center justify-between gap-2 py-2.5">
                 <div>
@@ -177,7 +177,7 @@ export function AdminMarketingClient({
                   className={`rounded-lg px-3 py-1.5 font-semibold ${
                     c.isActive
                       ? "bg-emerald-50 text-emerald-700"
-                      : "bg-slate-100 text-slate-600"
+                      : "bg-[#202028] text-slate-600"
                   }`}
                 >
                   {c.isActive ? "Active" : "Paused"}
@@ -204,7 +204,7 @@ export function AdminMarketingClient({
                 onChange={(e) =>
                   setDiscountType(e.target.value as "PERCENTAGE" | "FIXED_PKR")
                 }
-                className="min-h-[40px] rounded-xl border border-brand-border bg-white px-2.5"
+                className="min-h-[40px] rounded-xl border border-brand-border bg-[#131317] px-2.5"
               >
                 <option value="PERCENTAGE">Percentage (%)</option>
                 <option value="FIXED_PKR">Fixed PKR</option>
@@ -242,7 +242,7 @@ export function AdminMarketingClient({
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         <section className="rounded-2xl border border-brand-border bg-brand-surface p-5 lg:col-span-7">
           <h2 className="text-sm font-bold text-brand-ink">Creator & Gaming Bundles</h2>
-          <ul className="mt-3 divide-y divide-slate-100 text-xs">
+          <ul className="mt-3 divide-y divide-white/10 text-xs">
             {bundles.map((b) => (
               <li key={b.id} className="py-3">
                 <div className="flex justify-between font-bold text-brand-ink">
@@ -275,7 +275,7 @@ export function AdminMarketingClient({
               <select
                 value={bundleUseCase}
                 onChange={(e) => setBundleUseCase(e.target.value)}
-                className="min-h-[40px] rounded-xl border border-brand-border bg-white px-2.5"
+                className="min-h-[40px] rounded-xl border border-brand-border bg-[#131317] px-2.5"
               >
                 <option value="YOUTUBE">YouTube</option>
                 <option value="PODCAST">Podcast</option>

@@ -108,7 +108,7 @@ export function ProductsFilterShell({
     <div className="space-y-5">
       {/* Availability */}
       <div>
-        <label className="flex min-h-[40px] cursor-pointer items-center justify-between rounded-xl border border-brand-border bg-slate-50 px-3 text-sm font-medium text-brand-ink">
+        <label className="flex min-h-[40px] cursor-pointer items-center justify-between rounded-xl border border-white/10 bg-[#131317] px-3 text-sm font-medium text-white">
           <span>In Stock / Orderable Only</span>
           <input
             type="checkbox"
@@ -116,7 +116,7 @@ export function ProductsFilterShell({
             onChange={(e) =>
               updateQuery({ inStock: e.target.checked ? "1" : null })
             }
-            className="h-4 w-4 accent-blue-600"
+            className="h-4 w-4 accent-[#d926a9]"
           />
         </label>
       </div>
@@ -140,8 +140,8 @@ export function ProductsFilterShell({
                   }}
                   className={`flex min-h-[38px] w-full items-center justify-between rounded-lg px-2.5 text-left text-sm transition ${
                     selected
-                      ? "bg-blue-50 font-semibold text-brand-primary"
-                      : "text-brand-ink hover:bg-slate-100"
+                      ? "bg-[#d926a9]/15 font-semibold text-[#f472b6]"
+                      : "text-gray-300 hover:bg-white/5 hover:text-white"
                   }`}
                 >
                   <span>{cat.name}</span>
@@ -172,8 +172,8 @@ export function ProductsFilterShell({
                   }}
                   className={`flex min-h-[38px] w-full items-center justify-between rounded-lg px-2.5 text-left text-sm transition ${
                     selected
-                      ? "bg-blue-50 font-semibold text-brand-primary"
-                      : "text-brand-ink hover:bg-slate-100"
+                      ? "bg-[#d926a9]/15 font-semibold text-[#f472b6]"
+                      : "text-gray-300 hover:bg-white/5 hover:text-white"
                   }`}
                 >
                   <span>{brand.name}</span>
@@ -201,10 +201,10 @@ export function ProductsFilterShell({
                   updateQuery({ useCase: selected ? null : u.key });
                   setMobileSheetOpen(false);
                 }}
-                className={`min-h-[36px] rounded-lg border px-3 text-xs font-medium transition ${
+                className={`min-h-[36px] rounded-full border px-3 text-xs font-medium transition ${
                   selected
-                    ? "border-brand-primary bg-blue-50 text-brand-primary"
-                    : "border-brand-border bg-white text-brand-ink hover:bg-slate-50"
+                    ? "border-[#d926a9] bg-[#d926a9]/15 text-[#f472b6]"
+                    : "border-white/10 bg-[#131317] text-gray-300 hover:border-white/25 hover:text-white"
                 }`}
               >
                 {u.label}
@@ -230,7 +230,7 @@ export function ProductsFilterShell({
             }
             value={minPriceInput}
             onChange={(e) => setMinPriceInput(e.target.value)}
-            className="min-h-[40px] w-full rounded-lg border border-brand-border bg-white px-2.5 text-sm"
+            className="min-h-[40px] w-full rounded-lg border border-white/10 bg-[#131317] px-2.5 text-sm text-white placeholder-gray-500 outline-none focus:border-[#d926a9]"
           />
           <input
             type="number"
@@ -242,13 +242,13 @@ export function ProductsFilterShell({
             }
             value={maxPriceInput}
             onChange={(e) => setMaxPriceInput(e.target.value)}
-            className="min-h-[40px] w-full rounded-lg border border-brand-border bg-white px-2.5 text-sm"
+            className="min-h-[40px] w-full rounded-lg border border-white/10 bg-[#131317] px-2.5 text-sm text-white placeholder-gray-500 outline-none focus:border-[#d926a9]"
           />
         </div>
         <button
           type="button"
           onClick={applyPriceFilter}
-          className="mt-2 min-h-[38px] w-full rounded-lg bg-slate-900 px-3 text-xs font-semibold text-white hover:bg-slate-800"
+          className="mt-2 min-h-[38px] w-full rounded-full bg-[#d926a9] px-3 text-xs font-semibold text-white transition hover:bg-[#be1892]"
         >
           Apply Price
         </button>
@@ -274,8 +274,8 @@ export function ProductsFilterShell({
                   }}
                   className={`flex min-h-[36px] w-full items-center justify-between rounded-lg px-2.5 text-left text-xs transition ${
                     selected
-                      ? "bg-blue-50 font-semibold text-brand-primary"
-                      : "text-brand-ink hover:bg-slate-100"
+                      ? "bg-[#d926a9]/15 font-semibold text-[#f472b6]"
+                      : "text-gray-300 hover:bg-white/5 hover:text-white"
                   }`}
                 >
                   <span className="truncate pr-2">{v.value}</span>
@@ -319,7 +319,7 @@ export function ProductsFilterShell({
             aria-label="Sort products"
             value={activeFilters.sort}
             onChange={(e) => updateQuery({ sort: e.target.value })}
-            className="min-h-[40px] rounded-xl border border-brand-border bg-white px-3 text-sm text-brand-ink"
+            className="min-h-[40px] rounded-full border border-white/10 bg-[#1b1b21] px-4 text-sm text-white outline-none focus:border-[#d926a9]"
           >
             <option value="featured">Sort: Featured</option>
             <option value="price_asc">Price: Low to High</option>
@@ -334,9 +334,9 @@ export function ProductsFilterShell({
         <button
           type="button"
           onClick={() => setMobileSheetOpen(true)}
-          className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl border border-brand-border bg-white px-3 text-sm font-semibold text-brand-ink"
+          className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-full border border-white/15 bg-[#1b1b21] px-3 text-sm font-semibold text-white"
         >
-          <SlidersHorizontal className="h-4 w-4" />
+          <SlidersHorizontal className="h-4 w-4 text-[#f472b6]" />
           <span>
             Filters{activeFilterCount > 0 ? ` (${activeFilterCount})` : ""}
           </span>
@@ -346,7 +346,7 @@ export function ProductsFilterShell({
           aria-label="Sort products mobile"
           value={activeFilters.sort}
           onChange={(e) => updateQuery({ sort: e.target.value })}
-          className="min-h-[44px] flex-1 rounded-xl border border-brand-border bg-white px-3 text-sm text-brand-ink"
+          className="min-h-[44px] flex-1 rounded-full border border-white/15 bg-[#1b1b21] px-3 text-sm text-white"
         >
           <option value="featured">Featured</option>
           <option value="price_asc">Price: Low–High</option>
@@ -356,12 +356,12 @@ export function ProductsFilterShell({
       </div>
 
       {didYouMean && (
-        <div className="mt-4 rounded-xl border border-blue-200 bg-blue-50 px-4 py-3 text-sm text-brand-ink">
+        <div className="mt-4 rounded-xl border border-[#d926a9]/40 bg-[#d926a9]/10 px-4 py-3 text-sm text-white">
           Did you mean{" "}
           <button
             type="button"
             onClick={() => updateQuery({ q: didYouMean })}
-            className="font-semibold text-brand-primary underline"
+            className="font-semibold text-[#f472b6] underline"
           >
             {didYouMean}
           </button>
@@ -418,7 +418,7 @@ export function ProductsFilterShell({
                 )}
                 <Link
                   href="/products"
-                  className="inline-flex min-h-[42px] items-center rounded-xl border border-brand-border px-4 text-sm font-medium text-brand-ink hover:bg-slate-50"
+                  className="inline-flex min-h-[42px] items-center rounded-xl border border-brand-border px-4 text-sm font-medium text-brand-ink hover:bg-slate-50 hover:text-slate-800"
                 >
                   Browse All Gear
                 </Link>
@@ -433,7 +433,7 @@ export function ProductsFilterShell({
                     <Link
                       key={cat.id}
                       href={`/categories/${cat.slug}`}
-                      className="rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-medium text-brand-ink hover:bg-blue-50 hover:text-brand-primary"
+                      className="rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-medium text-slate-900 hover:bg-blue-50 hover:text-brand-primary"
                     >
                       {cat.name}
                     </Link>
@@ -449,12 +449,12 @@ export function ProductsFilterShell({
       {mobileSheetOpen && (
         <div className="fixed inset-0 z-50 flex items-end lg:hidden">
           <div
-            className="fixed inset-0 bg-slate-900/50"
+            className="fixed inset-0 bg-black/70 backdrop-blur-sm"
             onClick={() => setMobileSheetOpen(false)}
           />
-          <div className="relative z-10 flex max-h-[85vh] w-full flex-col rounded-t-2xl bg-white shadow-2xl">
-            <div className="flex items-center justify-between border-b border-brand-border px-4 py-3.5">
-              <h2 className="text-base font-bold text-brand-ink">
+          <div className="relative z-10 flex max-h-[85vh] w-full flex-col rounded-t-2xl border-t border-white/10 bg-[#16161b] shadow-2xl">
+            <div className="flex items-center justify-between border-b border-white/10 px-4 py-3.5">
+              <h2 className="text-base font-bold text-white">
                 Filter Products
               </h2>
               <div className="flex items-center gap-3">
@@ -462,7 +462,7 @@ export function ProductsFilterShell({
                   <button
                     type="button"
                     onClick={clearAllFilters}
-                    className="text-xs font-semibold text-brand-primary"
+                    className="text-xs font-semibold text-[#f472b6]"
                   >
                     Clear All
                   </button>
@@ -471,7 +471,7 @@ export function ProductsFilterShell({
                   type="button"
                   onClick={() => setMobileSheetOpen(false)}
                   aria-label="Close filters"
-                  className="flex h-9 w-9 items-center justify-center rounded-lg text-brand-ink-muted hover:bg-slate-100"
+                  className="flex h-9 w-9 items-center justify-center rounded-lg text-gray-400 hover:bg-white/10 hover:text-white"
                 >
                   <X className="h-5 w-5" />
                 </button>
@@ -480,11 +480,11 @@ export function ProductsFilterShell({
 
             <div className="flex-1 overflow-y-auto px-4 py-4">{filterBody}</div>
 
-            <div className="border-t border-brand-border p-4">
+            <div className="border-t border-white/10 p-4">
               <button
                 type="button"
                 onClick={() => setMobileSheetOpen(false)}
-                className="min-h-[46px] w-full rounded-xl bg-brand-primary text-sm font-semibold text-white"
+                className="min-h-[46px] w-full rounded-full bg-[#d926a9] text-sm font-semibold text-white hover:bg-[#be1892]"
               >
                 Show {products.length} Results
               </button>

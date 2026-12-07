@@ -89,7 +89,7 @@ export function ProductReviewsSection({
         <button
           type="button"
           onClick={() => setFormOpen((prev) => !prev)}
-          className="min-h-[40px] rounded-xl border border-brand-border px-4 text-xs font-semibold text-brand-ink hover:bg-slate-50"
+          className="min-h-[40px] rounded-full border border-white/15 px-4 text-xs font-semibold text-white hover:border-[#d926a9]"
         >
           {formOpen ? "Close Form" : "Write Verified Review"}
         </button>
@@ -104,7 +104,7 @@ export function ProductReviewsSection({
       {formOpen && (
         <form
           onSubmit={handleSubmit}
-          className="mt-4 space-y-3 rounded-xl border border-slate-200 bg-slate-50 p-4 text-xs"
+          className="mt-4 space-y-3 rounded-xl border border-white/10 bg-[#131317] p-4 text-xs"
         >
           <p className="font-semibold text-brand-ink">
             Verify Your Delivered Order to Submit a Review
@@ -121,7 +121,7 @@ export function ProductReviewsSection({
               value={orderNumber}
               onChange={(e) => setOrderNumber(e.target.value)}
               placeholder="Order # (ORD-...)"
-              className="min-h-[40px] rounded-lg border border-brand-border bg-white px-3 uppercase"
+              className="min-h-[40px] rounded-lg border border-white/10 bg-[#1b1b21] px-3 uppercase text-white placeholder-gray-500"
             />
             <input
               type="tel"
@@ -129,12 +129,12 @@ export function ProductReviewsSection({
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               placeholder="Checkout Phone (03...)"
-              className="min-h-[40px] rounded-lg border border-brand-border bg-white px-3"
+              className="min-h-[40px] rounded-lg border border-white/10 bg-[#1b1b21] px-3 text-white placeholder-gray-500"
             />
             <select
               value={rating}
               onChange={(e) => setRating(Number(e.target.value))}
-              className="min-h-[40px] rounded-lg border border-brand-border bg-white px-3"
+              className="min-h-[40px] rounded-lg border border-white/10 bg-[#1b1b21] px-3 text-white"
             >
               <option value={5}>5 Stars — Excellent</option>
               <option value={4}>4 Stars — Very Good</option>
@@ -150,7 +150,7 @@ export function ProductReviewsSection({
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             placeholder="Review headline"
-            className="min-h-[40px] w-full rounded-lg border border-brand-border bg-white px-3"
+            className="min-h-[40px] w-full rounded-lg border border-white/10 bg-[#1b1b21] px-3 text-white placeholder-gray-500"
           />
           <textarea
             rows={3}
@@ -159,7 +159,7 @@ export function ProductReviewsSection({
             value={comment}
             onChange={(e) => setComment(e.target.value)}
             placeholder="Share honest feedback on build quality, compatibility, and performance..."
-            className="w-full rounded-lg border border-brand-border bg-white px-3 py-2"
+            className="w-full rounded-lg border border-white/10 bg-[#1b1b21] px-3 py-2 text-white placeholder-gray-500"
           />
           <button
             type="submit"

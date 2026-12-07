@@ -93,7 +93,7 @@ export function BundlesClient({ bundles }: { bundles: BundleDTO[] }) {
           >
             <div>
               <div className="flex items-center justify-between gap-2">
-                <span className="rounded-full bg-blue-50 px-3 py-0.5 text-[11px] font-bold text-brand-primary">
+                <span className="rounded-full bg-[#d926a9]/15 px-3 py-0.5 text-[11px] font-bold text-[#f472b6] ring-1 ring-[#d926a9]/35">
                   {b.useCase}
                 </span>
                 {b.savingsPkr > 0 && (
@@ -108,7 +108,7 @@ export function BundlesClient({ bundles }: { bundles: BundleDTO[] }) {
                 {b.description}
               </p>
 
-              <ul className="mt-4 divide-y divide-slate-100 rounded-xl border border-slate-100 bg-slate-50/70">
+              <ul className="mt-4 divide-y divide-white/10 rounded-xl border border-white/10 bg-[#131317]">
                 {b.items.map((item) => (
                   <li
                     key={item.variantId}

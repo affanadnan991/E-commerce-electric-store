@@ -24,11 +24,11 @@ export function CompareFloatingBar() {
   const idsParam = items.map((i) => encodeURIComponent(i.id)).join(",");
 
   return (
-    <div className="fixed bottom-16 right-4 z-30 flex max-w-[calc(100vw-2rem)] items-center gap-2 rounded-2xl border border-brand-border bg-slate-900 px-3.5 py-2.5 text-xs text-white shadow-xl md:bottom-5">
-      <GitCompareArrows className="h-4 w-4 shrink-0 text-cyan-300" />
+    <div className="fixed bottom-16 right-4 z-30 flex max-w-[calc(100vw-2rem)] items-center gap-2 rounded-full border border-[#d926a9]/40 bg-[#1b1b21]/95 px-4 py-2.5 text-xs text-white shadow-2xl backdrop-blur md:bottom-5">
+      <GitCompareArrows className="h-4 w-4 shrink-0 text-[#f472b6]" />
       <Link
         href={`/compare?ids=${idsParam}`}
-        className="font-semibold hover:underline"
+        className="font-semibold hover:text-[#f472b6]"
       >
         Compare {items.length} {items.length === 1 ? "Product" : "Products"} →
       </Link>
@@ -36,7 +36,7 @@ export function CompareFloatingBar() {
         type="button"
         onClick={() => writeCompareList([])}
         aria-label="Clear compare list"
-        className="ml-1 flex h-6 w-6 items-center justify-center rounded-full hover:bg-slate-700"
+        className="ml-1 flex h-6 w-6 items-center justify-center rounded-full text-gray-400 hover:bg-white/10 hover:text-white"
       >
         <X className="h-3.5 w-3.5" />
       </button>

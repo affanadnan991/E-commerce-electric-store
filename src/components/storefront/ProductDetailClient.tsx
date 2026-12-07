@@ -100,7 +100,7 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-10">
         {/* Media Gallery */}
         <div className="lg:col-span-6">
-          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-brand-border bg-white">
+          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-white/10 bg-[#16161b]">
             <CategoryVisual
               imageUrl={activeMedia?.url ?? null}
               alt={activeMedia?.altText ?? product.name}
@@ -113,7 +113,7 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
                 type="button"
                 onClick={() => setZoomOpen(true)}
                 aria-label="Zoom product image"
-                className="absolute bottom-3 right-3 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white/90 text-brand-ink shadow ring-1 ring-slate-200 hover:bg-white"
+                className="absolute bottom-3 right-3 inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-[#1b1b21]/90 text-white shadow hover:border-[#d926a9]"
               >
                 <ZoomIn className="h-4 w-4" />
               </button>
@@ -127,7 +127,7 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
                   key={m.id}
                   type="button"
                   onClick={() => setSelectedMediaIdx(idx)}
-                  className={`relative h-16 w-16 shrink-0 overflow-hidden rounded-xl border bg-white ${
+                  className={`relative h-16 w-16 shrink-0 overflow-hidden rounded-xl border bg-[#16161b] ${
                     idx === selectedMediaIdx
                       ? "border-brand-primary ring-2 ring-blue-100"
                       : "border-brand-border"
@@ -151,7 +151,7 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
               {product.brand.name}
             </span>
             {product.modelNumber && (
-              <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-mono text-slate-600">
+              <span className="rounded-md bg-white/10 px-2 py-0.5 text-[11px] font-mono text-gray-300">
                 Model: {product.modelNumber}
               </span>
             )}
@@ -181,7 +181,7 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
           </div>
 
           {/* Customer-Facing Availability & Dispatch Info */}
-          <div className="mt-4 rounded-xl border border-brand-border bg-slate-50 p-3.5 text-xs leading-relaxed text-brand-ink">
+          <div className="mt-4 rounded-xl border border-white/10 bg-[#16161b] p-3.5 text-xs leading-relaxed text-gray-200">
             {selectedVariant.availabilityStatus === "AVAILABLE_TO_ORDER" && (
               <p>
                 <strong>Available to Order:</strong> Quality-checked before dispatch. Estimated delivery{" "}
@@ -216,8 +216,8 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
                       onClick={() => setSelectedVariantId(v.id)}
                       className={`min-h-[42px] rounded-xl border px-3.5 text-sm font-medium transition ${
                         active
-                          ? "border-brand-primary bg-blue-50 text-brand-primary ring-1 ring-brand-primary"
-                          : "border-brand-border bg-white text-brand-ink hover:bg-slate-50"
+                          ? "border-[#d926a9] bg-[#d926a9]/15 text-[#f472b6] ring-1 ring-[#d926a9]"
+                          : "border-white/10 bg-[#16161b] text-gray-200 hover:border-white/25"
                       }`}
                     >
                       {v.title}
@@ -341,7 +341,7 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
             </p>
 
             {product.compatibilityNotes && (
-              <div className="mt-4 rounded-xl bg-blue-50/70 p-3.5 text-xs text-brand-ink">
+              <div className="mt-4 rounded-xl border border-[#d926a9]/30 bg-[#d926a9]/10 p-3.5 text-xs text-gray-200">
                 <p className="font-semibold text-brand-primary">
                   Compatibility & Setup Notes
                 </p>
@@ -412,7 +412,7 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
                   <Link
                     key={u}
                     href={`/products?useCase=${encodeURIComponent(u)}`}
-                    className="rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-semibold text-brand-ink hover:bg-blue-50 hover:text-brand-primary"
+                    className="rounded-full border border-white/10 bg-[#16161b] px-3 py-1.5 text-xs font-semibold text-gray-200 hover:border-[#d926a9]/50 hover:text-[#f472b6]"
                   >
                     {u}
                   </Link>
@@ -438,7 +438,7 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
       )}
 
       {/* Mobile Sticky Bottom Add-to-Cart Bar */}
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-brand-border bg-white/95 px-4 py-2.5 backdrop-blur md:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-[#16161b]/95 px-4 py-2.5 backdrop-blur md:hidden">
         <div className="flex items-center justify-between gap-3">
           <div>
             <p className="text-[11px] text-brand-ink-muted">Price</p>
@@ -479,7 +479,7 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
             type="button"
             onClick={() => setZoomOpen(false)}
             aria-label="Close zoom"
-            className="absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-full bg-white text-brand-ink"
+            className="absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-[#1b1b21] text-white"
           >
             <X className="h-5 w-5" />
           </button>

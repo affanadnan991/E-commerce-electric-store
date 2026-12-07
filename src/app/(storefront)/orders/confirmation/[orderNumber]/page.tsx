@@ -79,7 +79,7 @@ export default async function OrderConfirmationPage({
         </div>
 
         {/* Status Summary */}
-        <div className="mt-6 grid grid-cols-2 gap-3 rounded-xl bg-slate-50 p-4 text-xs sm:grid-cols-4">
+        <div className="mt-6 grid grid-cols-2 gap-3 rounded-xl border border-white/10 bg-[#131317] p-4 text-xs sm:grid-cols-4">
           <div>
             <p className="text-brand-ink-muted">Order Status</p>
             <p className="mt-0.5 font-bold text-brand-ink">
@@ -107,7 +107,7 @@ export default async function OrderConfirmationPage({
         {/* Items */}
         <div className="mt-6">
           <h2 className="text-sm font-bold text-brand-ink">Order Summary</h2>
-          <ul className="mt-2 divide-y divide-slate-100 rounded-xl border border-slate-100">
+          <ul className="mt-2 divide-y divide-white/10 rounded-xl border border-white/10">
             {order.items.map((item) => (
               <li
                 key={item.id}

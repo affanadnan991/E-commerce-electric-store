@@ -139,7 +139,7 @@ export function ReturnsPortalClient() {
             value={orderNumber}
             onChange={(e) => setOrderNumber(e.target.value)}
             placeholder="ORD-20261128-XXXX"
-            className="min-h-[44px] rounded-xl border border-brand-border px-3.5 text-sm uppercase"
+            className="min-h-[44px] rounded-xl border border-white/10 bg-[#131317] px-3.5 text-sm uppercase text-white placeholder-gray-500"
           />
           <input
             type="tel"
@@ -147,7 +147,7 @@ export function ReturnsPortalClient() {
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
             placeholder="03001234567"
-            className="min-h-[44px] rounded-xl border border-brand-border px-3.5 text-sm"
+            className="min-h-[44px] rounded-xl border border-white/10 bg-[#131317] px-3.5 text-sm text-white placeholder-gray-500"
           />
           <button
             type="submit"
@@ -218,7 +218,7 @@ export function ReturnsPortalClient() {
                   <select
                     value={orderItemId}
                     onChange={(e) => setOrderItemId(e.target.value)}
-                    className="min-h-[42px] w-full rounded-xl border border-brand-border bg-white px-3"
+                    className="min-h-[42px] w-full rounded-xl border border-white/10 bg-[#131317] px-3 text-white"
                   >
                     {order.items.map((item) => (
                       <option key={item.id} value={item.id}>
@@ -233,7 +233,7 @@ export function ReturnsPortalClient() {
                   <select
                     value={reason}
                     onChange={(e) => setReason(e.target.value)}
-                    className="min-h-[42px] w-full rounded-xl border border-brand-border bg-white px-3"
+                    className="min-h-[42px] w-full rounded-xl border border-white/10 bg-[#131317] px-3 text-white"
                   >
                     <option value="DEFECTIVE">Defective Product</option>
                     <option value="WRONG_ITEM">Wrong Item Delivered</option>
@@ -252,7 +252,7 @@ export function ReturnsPortalClient() {
                     value={description}
                     onChange={(e) => setDescription(e.target.value)}
                     placeholder="Describe the defect, missing accessory, or warranty issue clearly..."
-                    className="w-full rounded-xl border border-brand-border px-3 py-2"
+                    className="w-full rounded-xl border border-white/10 bg-[#131317] px-3 py-2 text-white placeholder-gray-500"
                   />
                 </div>
 

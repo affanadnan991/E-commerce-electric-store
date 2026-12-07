@@ -101,13 +101,13 @@ export function ComparePageClient({
       <div className="overflow-x-auto rounded-2xl border border-brand-border bg-brand-surface shadow-sm">
         <table className="w-full min-w-[640px] border-collapse text-left text-xs sm:text-sm">
           <thead>
-            <tr className="border-b border-slate-100">
-              <th className="w-44 bg-slate-50 p-4 align-top font-bold text-brand-ink">
+            <tr className="border-b border-white/10">
+              <th className="w-44 bg-[#16161b] p-4 align-top font-bold text-white">
                 Specification
               </th>
               {matrix.products.map((p) => (
                 <th key={p.id} className="min-w-[180px] p-4 align-top">
-                  <div className="relative mb-3 aspect-[4/3] w-full overflow-hidden rounded-xl border border-slate-100 bg-slate-50">
+                  <div className="relative mb-3 aspect-[4/3] w-full overflow-hidden rounded-xl border border-white/10 bg-[#131317]">
                     <CategoryVisual
                       imageUrl={p.primaryImageUrl}
                       alt={p.name}
@@ -135,39 +135,39 @@ export function ComparePageClient({
               ))}
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-100 text-xs">
+          <tbody className="divide-y divide-white/10 text-xs">
             <tr>
-              <td className="bg-slate-50 px-4 py-3 font-semibold text-brand-ink">Brand</td>
+              <td className="bg-[#16161b] px-4 py-3 font-semibold text-white">Brand</td>
               {matrix.products.map((p) => (
                 <td key={p.id} className="px-4 py-3">{p.brandName}</td>
               ))}
             </tr>
             <tr>
-              <td className="bg-slate-50 px-4 py-3 font-semibold text-brand-ink">Condition</td>
+              <td className="bg-[#16161b] px-4 py-3 font-semibold text-white">Condition</td>
               {matrix.products.map((p) => (
                 <td key={p.id} className="px-4 py-3">{p.condition}</td>
               ))}
             </tr>
             <tr>
-              <td className="bg-slate-50 px-4 py-3 font-semibold text-brand-ink">Warranty</td>
+              <td className="bg-[#16161b] px-4 py-3 font-semibold text-white">Warranty</td>
               {matrix.products.map((p) => (
                 <td key={p.id} className="px-4 py-3">{p.warrantySummary ?? "Seller Verified"}</td>
               ))}
             </tr>
             <tr>
-              <td className="bg-slate-50 px-4 py-3 font-semibold text-brand-ink">Delivery</td>
+              <td className="bg-[#16161b] px-4 py-3 font-semibold text-white">Delivery</td>
               {matrix.products.map((p) => (
                 <td key={p.id} className="px-4 py-3">{p.deliveryEstimate}</td>
               ))}
             </tr>
             <tr>
-              <td className="bg-slate-50 px-4 py-3 font-semibold text-brand-ink">Availability</td>
+              <td className="bg-[#16161b] px-4 py-3 font-semibold text-white">Availability</td>
               {matrix.products.map((p) => (
                 <td key={p.id} className="px-4 py-3 font-medium">{p.availabilityLabel}</td>
               ))}
             </tr>
             <tr>
-              <td className="bg-slate-50 px-4 py-3 font-semibold text-brand-ink">Compatibility</td>
+              <td className="bg-[#16161b] px-4 py-3 font-semibold text-white">Compatibility</td>
               {matrix.products.map((p) => (
                 <td key={p.id} className="px-4 py-3 text-brand-ink-muted">
                   {p.compatibilityNotes ?? "—"}
@@ -177,9 +177,9 @@ export function ComparePageClient({
             {matrix.rows.map((row) => (
               <tr
                 key={row.specKey}
-                className={row.hasDifference ? "bg-blue-50/40" : ""}
+                className={row.hasDifference ? "bg-[#d926a9]/10" : ""}
               >
-                <td className="bg-slate-50 px-4 py-3 font-semibold text-brand-ink">
+                <td className="bg-[#16161b] px-4 py-3 font-semibold text-white">
                   {row.specKey}
                 </td>
                 {row.values.map((val, idx) => (

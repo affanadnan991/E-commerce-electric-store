@@ -22,9 +22,9 @@ export function ProductCard({ product }: ProductCardProps) {
     : 0;
 
   return (
-    <div className="group flex flex-col overflow-hidden rounded-2xl border border-brand-border bg-brand-surface transition hover:border-blue-300 hover:shadow-md">
+    <div className="vg-card group flex flex-col overflow-hidden rounded-2xl transition hover:border-[#d926a9]/55 hover:shadow-xl hover:shadow-[#d926a9]/10">
       <Link href={`/products/${product.slug}`} className="flex flex-1 flex-col">
-        <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-slate-100 bg-slate-50">
+        <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-white/10 bg-[#131317]">
           <CategoryVisual
             imageUrl={product.primaryImageUrl}
             alt={product.primaryImageAlt}
@@ -32,7 +32,7 @@ export function ProductCard({ product }: ProductCardProps) {
             brandName={product.brand.name}
           />
           {hasDiscount && (
-            <span className="absolute right-2.5 top-2.5 rounded-full bg-rose-600 px-2 py-0.5 text-[11px] font-bold text-white">
+            <span className="absolute right-2.5 top-2.5 rounded-full bg-[#d926a9] px-2.5 py-0.5 text-[11px] font-bold text-white shadow">
               -{discountPct}%
             </span>
           )}
@@ -40,25 +40,25 @@ export function ProductCard({ product }: ProductCardProps) {
 
         <div className="flex flex-1 flex-col justify-between p-3.5 sm:p-4">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-brand-ink-muted">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-gray-400">
               {product.brand.name}
             </p>
-            <h3 className="mt-1 line-clamp-2 text-sm font-semibold leading-snug text-brand-ink group-hover:text-brand-primary">
+            <h3 className="mt-1 line-clamp-2 text-sm font-semibold leading-snug text-white transition group-hover:text-[#f472b6]">
               {product.name}
             </h3>
             {product.highlightSpec && (
-              <p className="mt-1.5 line-clamp-1 text-xs text-brand-ink-muted">
+              <p className="mt-1.5 line-clamp-1 text-xs text-gray-400">
                 {product.highlightSpec}
               </p>
             )}
           </div>
 
           <div className="mt-3 flex flex-wrap items-baseline gap-2 pt-1">
-            <span className="text-base font-bold text-brand-ink">
+            <span className="text-base font-bold text-white">
               {formatPkr(product.sellingPricePkr)}
             </span>
             {hasDiscount && (
-              <span className="text-xs text-slate-400 line-through">
+              <span className="text-xs text-gray-500 line-through">
                 {formatPkr(product.compareAtPricePkr!)}
               </span>
             )}
@@ -66,7 +66,7 @@ export function ProductCard({ product }: ProductCardProps) {
         </div>
       </Link>
 
-      <div className="border-t border-slate-100 px-3.5 py-2 sm:px-4">
+      <div className="border-t border-white/10 px-3.5 py-2 sm:px-4">
         <CompareToggleButton
           productId={product.id}
           productName={product.name}

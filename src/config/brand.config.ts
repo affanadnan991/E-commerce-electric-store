@@ -25,14 +25,14 @@ export const brandConfig = {
     codVerificationThresholdPkr: 25000,
   },
   theme: {
-    primary: "#2563eb",
-    primaryHover: "#1d4ed8",
-    accent: "#06b6d4",
-    surface: "#ffffff",
-    surfaceMuted: "#f8fafc",
-    ink: "#0f172a",
-    inkMuted: "#475569",
-    border: "#e2e8f0",
+    primary: "#d926a9",
+    primaryHover: "#be1892",
+    accent: "#7c3aed",
+    surface: "#1b1b21",
+    surfaceMuted: "#111115",
+    ink: "#f8fafc",
+    inkMuted: "#9ca3af",
+    border: "#2a2a35",
   },
 } as const;
 
