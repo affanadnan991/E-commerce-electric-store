@@ -9,7 +9,7 @@ const ExperienceCanvas = dynamic(
     loading: () => (
       <div
         aria-hidden="true"
-        className="vg-hero-glow pointer-events-none sticky top-0 h-[100svh] w-full"
+        className="vg-hero-glow pointer-events-none fixed inset-0 z-0"
       />
     ),
   }

@@ -8,12 +8,7 @@ import { scrollStore } from "@/modules/experience/scroll-store";
 
 gsap.registerPlugin(ScrollTrigger);
 
-interface ScrollRigProps {
-  canvas: React.ReactNode;
-  children: React.ReactNode;
-}
-
-export function ScrollRig({ canvas, children }: ScrollRigProps) {
+export function ScrollRig({ children }: { children: React.ReactNode }) {
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -73,9 +68,8 @@ export function ScrollRig({ canvas, children }: ScrollRigProps) {
   }, []);
 
   return (
-    <div ref={containerRef} className="relative">
-      <div className="pointer-events-none absolute inset-0 z-0">{canvas}</div>
-      <div className="relative z-10">{children}</div>
+    <div ref={containerRef} className="relative z-10">
+      {children}
     </div>
   );
 }

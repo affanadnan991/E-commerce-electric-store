@@ -12,7 +12,7 @@ export function StoreFooter({ categories }: StoreFooterProps) {
   )}`;
 
   return (
-    <footer className="mt-16 border-t border-white/10 bg-[#0c0c0f]">
+    <footer className="relative z-30 mt-16 border-t border-white/10 bg-[#0c0c0f]">
       <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-4 py-12 sm:grid-cols-2 lg:grid-cols-4 sm:px-6">
         <div>
           <p className="text-xs font-semibold uppercase tracking-wider text-white">

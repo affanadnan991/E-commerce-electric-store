@@ -15,11 +15,11 @@ export default function ExperienceCanvas({ hasGlbModel }: ExperienceCanvasProps)
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none sticky top-0 h-[100svh] w-full overflow-hidden"
+      className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
     >
       <Canvas
         dpr={dpr}
-        camera={{ position: [0, 0.28, 5.6], fov: 38 }}
+        camera={{ position: [0, 0.24, 5.6], fov: 38 }}
         gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
       >
         <PerformanceMonitor
@@ -27,8 +27,7 @@ export default function ExperienceCanvas({ hasGlbModel }: ExperienceCanvasProps)
           onDecline={() => setDpr([1, 1.15])}
         />
 
-        {/* Soft Key, Fill & Magenta Behind-Left Rim Lighting */}
-        <ambientLight intensity={0.55} />
+        <ambientLight intensity={0.6} />
         <directionalLight position={[3.5, 4.5, 5]} intensity={2.4} color="#f8fafc" />
         <directionalLight position={[-3.2, 1.2, 4]} intensity={1.1} color="#e2e8f0" />
         <spotLight
