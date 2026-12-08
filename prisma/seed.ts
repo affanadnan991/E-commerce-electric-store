@@ -72,9 +72,38 @@ async function seedRolesAndPermissions() {
 }
 
 async function seedUsers() {
-  const defaultPasswordHash = await hashPassword("Admin@12345");
+  const isProd = process.env.NODE_ENV === "production";
+  const adminPassword = process.env.SEED_ADMIN_PASSWORD;
+
+  if (isProd && (!adminPassword || adminPassword.length < 12)) {
+    throw new Error(
+      "In production, SEED_ADMIN_PASSWORD (>= 12 chars) must be explicitly set to seed the initial owner account."
+    );
+  }
+
+  const effectivePassword = adminPassword || "DevOnly!ChangeMe2026";
+  const passwordHash = await hashPassword(effectivePassword);
   const roles = await prisma.role.findMany();
   const roleIdByCode = new Map(roles.map((r) => [r.code, r.id]));
+
+  if (isProd) {
+    const existingOwner = await prisma.user.findFirst({
+      where: { role: { code: "OWNER" } },
+    });
+    if (!existingOwner) {
+      await prisma.user.create({
+        data: {
+          email: process.env.SEED_OWNER_EMAIL || "owner@voltgearpk.example",
+          name: "Store Owner",
+          phone: "03000000000",
+          passwordHash,
+          roleId: roleIdByCode.get("OWNER")!,
+          isActive: true,
+        },
+      });
+    }
+    return;
+  }
 
   const staffUsers: Array<{
     email: string;
@@ -82,31 +111,31 @@ async function seedUsers() {
     phone: string;
     roleCode: RoleCode;
   }> = [
-    {
-      email: "owner@voltgearpk.example",
-      name: "Store Owner",
-      phone: "03001234567",
-      roleCode: "OWNER",
-    },
-    {
-      email: "orders@voltgearpk.example",
-      name: "Ayesha Order Manager",
-      phone: "03002223344",
-      roleCode: "ORDER_MANAGER",
-    },
-    {
-      email: "inventory@voltgearpk.example",
-      name: "Bilal Procurement Manager",
-      phone: "03003334455",
-      roleCode: "INVENTORY_MANAGER",
-    },
-    {
-      email: "catalog@voltgearpk.example",
-      name: "Sara Catalog Manager",
-      phone: "03004445566",
-      roleCode: "CATALOG_MANAGER",
-    },
-  ];
+      {
+        email: "owner@voltgearpk.example",
+        name: "Store Owner",
+        phone: "03163391556",
+        roleCode: "OWNER",
+      },
+      {
+        email: "orders@voltgearpk.example",
+        name: "Ayesha Order Manager",
+        phone: "03002223344",
+        roleCode: "ORDER_MANAGER",
+      },
+      {
+        email: "inventory@voltgearpk.example",
+        name: "Bilal Procurement Manager",
+        phone: "03003334455",
+        roleCode: "INVENTORY_MANAGER",
+      },
+      {
+        email: "catalog@voltgearpk.example",
+        name: "Sara Catalog Manager",
+        phone: "03004445566",
+        roleCode: "CATALOG_MANAGER",
+      },
+    ];
 
   for (const u of staffUsers) {
     await prisma.user.upsert({
@@ -116,7 +145,7 @@ async function seedUsers() {
         email: u.email,
         name: u.name,
         phone: u.phone,
-        passwordHash: defaultPasswordHash,
+        passwordHash,
         roleId: roleIdByCode.get(u.roleCode)!,
         isActive: true,
       },
@@ -538,10 +567,102 @@ async function seedCatalogAndSuppliers() {
   }
 }
 
+async function seedP1Modules() {
+  await prisma.coupon.upsert({
+    where: { code: "CREATOR10" },
+    update: {},
+    create: {
+      code: "CREATOR10",
+      description: "10% off creator & gaming gear (up to Rs. 2,500)",
+      discountType: "PERCENTAGE",
+      discountValue: 10,
+      maxDiscountPkr: 2500,
+      minOrderSubtotalPkr: 5000,
+      usageLimit: 500,
+      isActive: true,
+    },
+  });
+
+  await prisma.coupon.upsert({
+    where: { code: "WELCOME500" },
+    update: {},
+    create: {
+      code: "WELCOME500",
+      description: "Flat Rs. 500 off orders above Rs. 8,000",
+      discountType: "FIXED_PKR",
+      discountValue: 500,
+      minOrderSubtotalPkr: 8000,
+      usageLimit: 1000,
+      isActive: true,
+    },
+  });
+
+  const micVariant = await prisma.productVariant.findUnique({ where: { sku: "FIF-AM8-BLK" } });
+  const headsetVariant = await prisma.productVariant.findUnique({ where: { sku: "HYP-CLD3-BLK" } });
+  const mouseVariant = await prisma.productVariant.findUnique({ where: { sku: "LOG-G304-BLK" } });
+  const chargerVariant = await prisma.productVariant.findUnique({ where: { sku: "ANK-735-65W" } });
+
+  if (micVariant && chargerVariant) {
+    const creatorBundle = await prisma.productBundle.upsert({
+      where: { slug: "youtube-podcast-starter-kit" },
+      update: {},
+      create: {
+        name: "YouTube & Podcast Starter Kit",
+        slug: "youtube-podcast-starter-kit",
+        useCase: "YOUTUBE",
+        description:
+          "Dynamic USB-C/XLR microphone paired with a 65W GaN multi-port fast charger for mobile & desktop creator rigs.",
+        bundlePricePkr: 25500,
+        isPublished: true,
+      },
+    });
+    await prisma.productBundleItem.deleteMany({ where: { bundleId: creatorBundle.id } });
+    await prisma.productBundleItem.createMany({
+      data: [
+        { bundleId: creatorBundle.id, variantId: micVariant.id, quantity: 1 },
+        { bundleId: creatorBundle.id, variantId: chargerVariant.id, quantity: 1 },
+      ],
+    });
+  }
+
+  if (mouseVariant && headsetVariant) {
+    const gamingBundle = await prisma.productBundle.upsert({
+      where: { slug: "pro-esports-audio-mouse-combo" },
+      update: {},
+      create: {
+        name: "Competitive Gaming Audio & Mouse Combo",
+        slug: "pro-esports-audio-mouse-combo",
+        useCase: "GAMING",
+        description:
+          "1ms Lightspeed wireless mouse paired with HyperX Cloud III headset for tournament-ready comms and tracking.",
+        bundlePricePkr: 35500,
+        isPublished: true,
+      },
+    });
+    await prisma.productBundleItem.deleteMany({ where: { bundleId: gamingBundle.id } });
+    await prisma.productBundleItem.createMany({
+      data: [
+        { bundleId: gamingBundle.id, variantId: mouseVariant.id, quantity: 1 },
+        { bundleId: gamingBundle.id, variantId: headsetVariant.id, quantity: 1 },
+      ],
+    });
+  }
+}
+
 async function main() {
   await seedRolesAndPermissions();
   await seedUsers();
-  await seedCatalogAndSuppliers();
+
+  const allowDemoSeed =
+    process.env.NODE_ENV !== "production" || process.env.ALLOW_DEMO_SEED === "true";
+
+  if (allowDemoSeed) {
+    await seedCatalogAndSuppliers();
+    await seedP1Modules();
+  } else {
+    console.log("Production mode: skipping demo catalog/coupon seed (set ALLOW_DEMO_SEED=true only if intended).");
+  }
+
   console.log("Database seed completed successfully.");
 }
 

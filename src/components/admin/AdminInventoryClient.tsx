@@ -139,7 +139,7 @@ export function AdminInventoryClient({
             key={v.id}
             className="rounded-2xl border border-brand-border bg-brand-surface p-5 shadow-sm"
           >
-            <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-3">
+            <div className="flex flex-wrap items-start justify-between gap-3 border-b border-white/10 pb-3">
               <div>
                 <p className="text-sm font-bold text-brand-ink">
                   {v.productName} — {v.title}
@@ -151,7 +151,7 @@ export function AdminInventoryClient({
                 </p>
               </div>
               <div className="flex flex-wrap items-center gap-2 text-xs">
-                <span className="rounded-lg bg-slate-100 px-2.5 py-1 font-semibold">
+                <span className="rounded-lg bg-[#202028] px-2.5 py-1 font-semibold">
                   Client Stock: {v.physicalStockQty} (Reserved: {v.reservedPhysicalQty}, Free: {v.availablePhysicalQty})
                 </span>
               </div>
@@ -203,7 +203,7 @@ export function AdminInventoryClient({
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         <section className="rounded-2xl border border-brand-border bg-brand-surface p-5 lg:col-span-7">
           <h2 className="text-sm font-bold text-brand-ink">Suppliers Directory</h2>
-          <ul className="mt-3 divide-y divide-slate-100 text-xs">
+          <ul className="mt-3 divide-y divide-white/10 text-xs">
             {suppliers.map((s) => (
               <li key={s.id} className="flex items-center justify-between py-2.5">
                 <div>
@@ -212,7 +212,7 @@ export function AdminInventoryClient({
                     {s.city} · {s.phone} · Lead: {s.leadTimeMinDays}–{s.leadTimeMaxDays}d
                   </p>
                 </div>
-                <span className="rounded-full bg-slate-100 px-2.5 py-0.5 font-semibold">
+                <span className="rounded-full bg-[#202028] px-2.5 py-0.5 font-semibold">
                   {s._count.productLinks} SKUs
                 </span>
               </li>
@@ -284,7 +284,7 @@ export function AdminInventoryClient({
         </h2>
         <div className="mt-3 overflow-x-auto">
           <table className="w-full min-w-[640px] text-left text-xs">
-            <thead className="border-b border-slate-100 text-slate-500">
+            <thead className="border-b border-white/10 text-slate-500">
               <tr>
                 <th className="py-2 pr-3">SKU / Product</th>
                 <th className="py-2 pr-3">Layer</th>
@@ -293,7 +293,7 @@ export function AdminInventoryClient({
                 <th className="py-2 pr-3">Note</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-white/10">
               {recentLedger.map((row) => (
                 <tr key={row.id}>
                   <td className="py-2 pr-3 font-medium">
@@ -328,7 +328,7 @@ function PhysicalAdjustBox({
   const [note, setNote] = useState("Physical warehouse count update");
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs lg:col-span-4">
+    <div className="rounded-xl border border-white/10 bg-[#16161b] p-3.5 text-xs lg:col-span-4">
       <p className="font-bold text-brand-ink">Adjust Client Physical Stock</p>
       <div className="mt-2 space-y-2">
         <input
@@ -337,14 +337,14 @@ function PhysicalAdjustBox({
           onChange={(e) => setDelta(e.target.value)}
           aria-label={`Delta for ${variantId}`}
           placeholder="+/- Qty (e.g. 5 or -1)"
-          className="min-h-[38px] w-full rounded-lg border border-brand-border bg-white px-2.5"
+          className="min-h-[38px] w-full rounded-lg border border-brand-border bg-[#131317] px-2.5"
         />
         <input
           type="text"
           value={note}
           onChange={(e) => setNote(e.target.value)}
           placeholder="Audit reason"
-          className="min-h-[38px] w-full rounded-lg border border-brand-border bg-white px-2.5"
+          className="min-h-[38px] w-full rounded-lg border border-brand-border bg-[#131317] px-2.5"
         />
         <button
           type="button"
@@ -387,7 +387,7 @@ function SupplierVerifyBox({
   const [expiryHours, setExpiryHours] = useState(String(link.expiryHours));
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-3.5 text-xs">
+    <div className="rounded-xl border border-white/10 bg-[#131317] p-3.5 text-xs">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <span className="font-bold text-brand-ink">{link.supplierName}</span>{" "}
@@ -405,7 +405,7 @@ function SupplierVerifyBox({
                 ? "bg-emerald-50 text-emerald-700"
                 : link.effectiveStatus === "EXPIRED"
                   ? "bg-amber-100 text-amber-900"
-                  : "bg-slate-100 text-slate-600"
+                  : "bg-[#202028] text-slate-600"
             }`}
           >
             {link.effectiveStatus}

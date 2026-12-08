@@ -1,20 +1,30 @@
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { AlertTriangle, CheckCircle2, Clock } from "lucide-react";
 import { brandConfig, formatPkr } from "@/config/brand.config";
 import { buildOrderWhatsAppTemplate, buildWhatsAppClickToChatUrl } from "@/modules/notifications/notifications.service";
+import { verifyOrderConfirmationToken } from "@/modules/orders/confirmation-token";
 import { getOrderConfirmationByNumber } from "@/modules/orders/order-lookup.service";
 
 export const dynamic = "force-dynamic";
 
 interface OrderConfirmationPageProps {
   params: Promise<{ orderNumber: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
 }
 
 export default async function OrderConfirmationPage({
   params,
+  searchParams,
 }: OrderConfirmationPageProps) {
   const { orderNumber } = await params;
+  const sp = await searchParams;
+  const token = Array.isArray(sp.t) ? sp.t[0] : sp.t;
+
+  if (!verifyOrderConfirmationToken(orderNumber, token)) {
+    redirect(`/orders/lookup?order=${encodeURIComponent(orderNumber)}`);
+  }
+
   const order = await getOrderConfirmationByNumber(orderNumber);
   if (!order) {
     notFound();
@@ -69,7 +79,7 @@ export default async function OrderConfirmationPage({
         </div>
 
         {/* Status Summary */}
-        <div className="mt-6 grid grid-cols-2 gap-3 rounded-xl bg-slate-50 p-4 text-xs sm:grid-cols-4">
+        <div className="mt-6 grid grid-cols-2 gap-3 rounded-xl border border-white/10 bg-[#131317] p-4 text-xs sm:grid-cols-4">
           <div>
             <p className="text-brand-ink-muted">Order Status</p>
             <p className="mt-0.5 font-bold text-brand-ink">
@@ -97,7 +107,7 @@ export default async function OrderConfirmationPage({
         {/* Items */}
         <div className="mt-6">
           <h2 className="text-sm font-bold text-brand-ink">Order Summary</h2>
-          <ul className="mt-2 divide-y divide-slate-100 rounded-xl border border-slate-100">
+          <ul className="mt-2 divide-y divide-white/10 rounded-xl border border-white/10">
             {order.items.map((item) => (
               <li
                 key={item.id}

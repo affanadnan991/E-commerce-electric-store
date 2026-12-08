@@ -99,8 +99,8 @@ export function AdminOrdersClient({
             onClick={() => setActiveFilter(f.key)}
             className={`min-h-[38px] rounded-xl border px-3 text-xs font-semibold transition ${
               activeFilter === f.key
-                ? "border-brand-primary bg-blue-50 text-brand-primary"
-                : "border-brand-border bg-white text-brand-ink hover:bg-slate-50"
+                ? "border-brand-primary bg-[#d926a9]/15 text-brand-primary"
+                : "border-brand-border bg-[#131317] text-brand-ink hover:bg-[#16161b]"
             }`}
           >
             {f.label}
@@ -110,7 +110,7 @@ export function AdminOrdersClient({
 
       <div className="overflow-x-auto rounded-2xl border border-brand-border bg-brand-surface shadow-sm">
         <table className="w-full min-w-[780px] text-left text-xs sm:text-sm">
-          <thead className="border-b border-slate-100 bg-slate-50 text-xs font-semibold text-slate-600">
+          <thead className="border-b border-white/10 bg-[#16161b] text-xs font-semibold text-slate-600">
             <tr>
               <th className="px-4 py-3">Order</th>
               <th className="px-4 py-3">Customer</th>
@@ -122,9 +122,9 @@ export function AdminOrdersClient({
               <th className="px-4 py-3 text-right">Action</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-100">
+          <tbody className="divide-y divide-white/10">
             {filtered.map((o) => (
-              <tr key={o.id} className="hover:bg-slate-50/70">
+              <tr key={o.id} className="hover:bg-[#16161b]/70">
                 <td className="px-4 py-3">
                   <p className="font-mono font-bold text-brand-ink">
                     {o.orderNumber}
@@ -140,7 +140,7 @@ export function AdminOrdersClient({
                   </p>
                 </td>
                 <td className="px-4 py-3">
-                  <span className="inline-flex rounded-full bg-blue-50 px-2.5 py-0.5 text-[11px] font-semibold text-brand-primary">
+                  <span className="inline-flex rounded-full bg-[#d926a9]/15 px-2.5 py-0.5 text-[11px] font-semibold text-brand-primary">
                     {o.customerStatus.replaceAll("_", " ")}
                   </span>
                 </td>

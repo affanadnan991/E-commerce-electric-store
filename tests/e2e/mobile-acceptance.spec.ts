@@ -83,12 +83,35 @@ test.describe("Mobile 360px & P0 End-to-End Acceptance Suite", () => {
     const orderNumber = orderNumberText?.match(/ORD-\d{8}-[A-Z0-9]+/)?.[0];
     expect(orderNumber).toBeTruthy();
 
+    // Unauthenticated access without signed token redirects to Order Lookup
+    await page.goto(`/orders/confirmation/${orderNumber}`, {
+      waitUntil: "networkidle",
+    });
+    await expect(page).toHaveURL(new RegExp(`/orders/lookup\\?order=${orderNumber}`));
+
     // Order Lookup with matching phone
-    await page.goto("/orders/lookup", { waitUntil: "networkidle" });
     await page.getByLabel("Order Number").fill(orderNumber!);
     await page.getByLabel("Phone Number").fill("03005556677");
     await page.getByRole("button", { name: "Track Order" }).click();
-    await expect(page.getByText(/PENDING CONFIRMATION/i)).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: /Status: PENDING CONFIRMATION/i })
+    ).toBeVisible();
+  });
+
+  test("customer-facing PDP never reveals warehouse stock counts or internal supplier verification", async ({
+    page,
+  }) => {
+    await page.goto("/products/logitech-g304-lightspeed-wireless-mouse", {
+      waitUntil: "networkidle",
+    });
+    const body1 = await page.locator("body").innerText();
+    expect(body1).not.toMatch(/units? available|fulfillment desk|verified distributor/i);
+
+    await page.goto("/products/keychron-k2-v2-hotswap-mechanical-keyboard", {
+      waitUntil: "networkidle",
+    });
+    const body2 = await page.locator("body").innerText();
+    expect(body2).not.toMatch(/Supplier stock confirmation|expired|manual check/i);
   });
 
   test("rejects cross-origin API mutations via CSRF protection", async ({

@@ -150,7 +150,7 @@ export function AdminCatalogClient({
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         <div className="overflow-x-auto rounded-2xl border border-brand-border bg-brand-surface shadow-sm lg:col-span-7">
           <table className="w-full min-w-[540px] text-left text-xs sm:text-sm">
-            <thead className="border-b border-slate-100 bg-slate-50 text-xs font-semibold text-slate-600">
+            <thead className="border-b border-white/10 bg-[#16161b] text-xs font-semibold text-slate-600">
               <tr>
                 <th className="px-4 py-3">Product</th>
                 <th className="px-4 py-3">Price</th>
@@ -158,7 +158,7 @@ export function AdminCatalogClient({
                 <th className="px-4 py-3 text-right">Status</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-white/10">
               {products.map((p) => {
                 const v = p.variants[0];
                 return (
@@ -184,7 +184,7 @@ export function AdminCatalogClient({
                           className={`rounded-lg px-3 py-1.5 text-xs font-semibold ${
                             p.isPublished
                               ? "bg-emerald-50 text-emerald-700"
-                              : "bg-slate-100 text-slate-600"
+                              : "bg-[#202028] text-slate-600"
                           }`}
                         >
                           {p.isPublished ? "Published" : "Draft"}
@@ -233,7 +233,7 @@ export function AdminCatalogClient({
                 <select
                   value={categoryId}
                   onChange={(e) => setCategoryId(e.target.value)}
-                  className="min-h-[40px] rounded-xl border border-brand-border bg-white px-2.5"
+                  className="min-h-[40px] rounded-xl border border-brand-border bg-[#131317] px-2.5"
                 >
                   {categories.map((c) => (
                     <option key={c.id} value={c.id}>
@@ -244,7 +244,7 @@ export function AdminCatalogClient({
                 <select
                   value={brandId}
                   onChange={(e) => setBrandId(e.target.value)}
-                  className="min-h-[40px] rounded-xl border border-brand-border bg-white px-2.5"
+                  className="min-h-[40px] rounded-xl border border-brand-border bg-[#131317] px-2.5"
                 >
                   {brands.map((b) => (
                     <option key={b.id} value={b.id}>
@@ -291,7 +291,7 @@ export function AdminCatalogClient({
                 <select
                   value={supplierId}
                   onChange={(e) => setSupplierId(e.target.value)}
-                  className="min-h-[40px] rounded-xl border border-brand-border bg-white px-2.5"
+                  className="min-h-[40px] rounded-xl border border-brand-border bg-[#131317] px-2.5"
                 >
                   <option value="">No initial supplier</option>
                   {suppliers.map((s) => (
@@ -313,7 +313,9 @@ export function AdminCatalogClient({
                 type="url"
                 value={imageUrl}
                 onChange={(e) => setImageUrl(e.target.value)}
-                placeholder="Cloudinary Image URL (optional)"
+                pattern="https://res\.cloudinary\.com/.*\.(jpg|jpeg|png|webp|avif)(\?.*)?"
+                title="Must be an https://res.cloudinary.com/ image URL (.jpg, .png, .webp, .avif)"
+                placeholder="https://res.cloudinary.com/.../image.webp (optional)"
                 className="min-h-[40px] w-full rounded-xl border border-brand-border px-3"
               />
               <button

@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { getEnv } from "@/lib/env";
 import { prisma } from "@/lib/prisma";
+import { signOrderConfirmationToken } from "@/modules/orders/confirmation-token";
 import { signSandboxWebhookPayload } from "@/modules/payments/payment.adapter";
 import { processPaymentWebhook } from "@/modules/payments/payment.service";
 
@@ -16,6 +17,13 @@ const sandboxActionSchema = z.object({
  * through the exact same signature-verified webhook processor.
  */
 export async function POST(req: NextRequest) {
+  if (process.env.NODE_ENV === "production") {
+    return NextResponse.json(
+      { error: "Sandbox payment completion is disabled in production." },
+      { status: 403 }
+    );
+  }
+
   const env = getEnv();
   if (env.PAYMENT_GATEWAY_PROVIDER !== "SANDBOX") {
     return NextResponse.json(
@@ -60,5 +68,8 @@ export async function POST(req: NextRequest) {
   });
 
   const result = await processPaymentWebhook("SANDBOX", headers, webhookBody);
-  return NextResponse.json(result);
+  return NextResponse.json({
+    ...result,
+    confirmationToken: signOrderConfirmationToken(tx.order.orderNumber),
+  });
 }

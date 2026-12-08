@@ -27,6 +27,9 @@ export interface CartSummaryDTO {
   items: CartItemDTO[];
   totalQuantity: number;
   subtotalPkr: number;
+  appliedCouponCode: string | null;
+  discountPkr: number;
+  couponError: string | null;
   shippingFeePkr: number;
   totalPkr: number;
   freeShippingThresholdPkr: number;

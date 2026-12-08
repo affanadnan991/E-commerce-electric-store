@@ -102,6 +102,7 @@ export function CheckoutClient({
 
       const data = (await res.json().catch(() => ({}))) as {
         orderNumber?: string;
+        confirmationToken?: string;
         paymentRedirectUrl?: string | null;
         error?: string;
         fieldErrors?: Record<string, string[]>;
@@ -122,7 +123,12 @@ export function CheckoutClient({
         return;
       }
 
-      router.push(`/orders/confirmation/${encodeURIComponent(data.orderNumber!)}`);
+      const tokenQuery = data.confirmationToken
+        ? `?t=${encodeURIComponent(data.confirmationToken)}`
+        : "";
+      router.push(
+        `/orders/confirmation/${encodeURIComponent(data.orderNumber!)}${tokenQuery}`
+      );
     } catch {
       setError("Network error while submitting your order. Your entered details are safe — please try again.");
     } finally {
@@ -138,7 +144,7 @@ export function CheckoutClient({
           1. Cart
         </Link>
         <span className="text-slate-300">→</span>
-        <span className="rounded-full bg-blue-50 px-3 py-1 text-brand-primary">
+        <span className="rounded-full border border-[#d926a9]/35 bg-[#d926a9]/15 px-3 py-1 text-[#f472b6]">
           2. Details & Payment
         </span>
         <span className="text-slate-300">→</span>
@@ -185,7 +191,7 @@ export function CheckoutClient({
                   value={customerName}
                   onChange={(e) => setCustomerName(e.target.value)}
                   placeholder="Ali Raza"
-                  className="min-h-[44px] w-full rounded-xl border border-brand-border px-3.5 text-sm outline-none focus:border-brand-primary focus:ring-2 focus:ring-blue-100"
+                  className="min-h-[44px] w-full rounded-xl border border-white/10 bg-[#131317] px-3.5 text-sm text-white placeholder-gray-500 outline-none focus:border-[#d926a9] focus:ring-2 focus:ring-[#d926a9]/25"
                 />
                 {fieldErrors.customerName?.[0] && (
                   <p className="mt-1 text-xs text-rose-600">
@@ -210,7 +216,7 @@ export function CheckoutClient({
                   value={customerPhone}
                   onChange={(e) => setCustomerPhone(e.target.value)}
                   placeholder="03001234567"
-                  className="min-h-[44px] w-full rounded-xl border border-brand-border px-3.5 text-sm outline-none focus:border-brand-primary focus:ring-2 focus:ring-blue-100"
+                  className="min-h-[44px] w-full rounded-xl border border-white/10 bg-[#131317] px-3.5 text-sm text-white placeholder-gray-500 outline-none focus:border-[#d926a9] focus:ring-2 focus:ring-[#d926a9]/25"
                 />
                 {fieldErrors.customerPhone?.[0] && (
                   <p className="mt-1 text-xs text-rose-600">
@@ -232,7 +238,7 @@ export function CheckoutClient({
                   required
                   value={city}
                   onChange={(e) => setCity(e.target.value)}
-                  className="min-h-[44px] w-full rounded-xl border border-brand-border px-3.5 text-sm outline-none focus:border-brand-primary focus:ring-2 focus:ring-blue-100"
+                  className="min-h-[44px] w-full rounded-xl border border-white/10 bg-[#131317] px-3.5 text-sm text-white placeholder-gray-500 outline-none focus:border-[#d926a9] focus:ring-2 focus:ring-[#d926a9]/25"
                 />
                 <datalist id="pk-cities">
                   {MAJOR_CITIES.map((c) => (
@@ -255,7 +261,7 @@ export function CheckoutClient({
                   value={customerEmail}
                   onChange={(e) => setCustomerEmail(e.target.value)}
                   placeholder="ali@example.com"
-                  className="min-h-[44px] w-full rounded-xl border border-brand-border px-3.5 text-sm outline-none focus:border-brand-primary focus:ring-2 focus:ring-blue-100"
+                  className="min-h-[44px] w-full rounded-xl border border-white/10 bg-[#131317] px-3.5 text-sm text-white placeholder-gray-500 outline-none focus:border-[#d926a9] focus:ring-2 focus:ring-[#d926a9]/25"
                 />
                 {fieldErrors.customerEmail?.[0] && (
                   <p className="mt-1 text-xs text-rose-600">
@@ -279,7 +285,7 @@ export function CheckoutClient({
                   value={shippingAddress}
                   onChange={(e) => setShippingAddress(e.target.value)}
                   placeholder="House / Flat #, Street, Sector / Block, Landmark"
-                  className="w-full rounded-xl border border-brand-border px-3.5 py-2.5 text-sm outline-none focus:border-brand-primary focus:ring-2 focus:ring-blue-100"
+                  className="w-full rounded-xl border border-white/10 bg-[#131317] px-3.5 py-2.5 text-sm text-white placeholder-gray-500 outline-none focus:border-[#d926a9] focus:ring-2 focus:ring-[#d926a9]/25"
                 />
                 {fieldErrors.shippingAddress?.[0] && (
                   <p className="mt-1 text-xs text-rose-600">
@@ -301,7 +307,7 @@ export function CheckoutClient({
                   value={deliveryNotes}
                   onChange={(e) => setDeliveryNotes(e.target.value)}
                   placeholder="Call before arriving / evening delivery preferred"
-                  className="min-h-[44px] w-full rounded-xl border border-brand-border px-3.5 text-sm outline-none focus:border-brand-primary focus:ring-2 focus:ring-blue-100"
+                  className="min-h-[44px] w-full rounded-xl border border-white/10 bg-[#131317] px-3.5 text-sm text-white placeholder-gray-500 outline-none focus:border-[#d926a9] focus:ring-2 focus:ring-[#d926a9]/25"
                 />
               </div>
             </div>
@@ -314,8 +320,8 @@ export function CheckoutClient({
               <label
                 className={`flex cursor-pointer items-start gap-3 rounded-xl border p-3.5 transition ${
                   paymentMethod === "COD" || !onlineAllowed
-                    ? "border-brand-primary bg-blue-50/50 ring-1 ring-brand-primary"
-                    : "border-brand-border bg-white"
+                    ? "border-[#d926a9] bg-[#d926a9]/10 ring-1 ring-[#d926a9]"
+                    : "border-white/10 bg-[#16161b]"
                 }`}
               >
                 <input
@@ -342,10 +348,10 @@ export function CheckoutClient({
                 <label
                   className={`flex items-start gap-3 rounded-xl border p-3.5 transition ${
                     !onlineAllowed
-                      ? "cursor-not-allowed border-slate-200 bg-slate-50 opacity-70"
+                      ? "cursor-not-allowed border-white/10 bg-[#131317] opacity-60"
                       : paymentMethod === "ONLINE_GATEWAY"
-                        ? "cursor-pointer border-brand-primary bg-blue-50/50 ring-1 ring-brand-primary"
-                        : "cursor-pointer border-brand-border bg-white"
+                        ? "cursor-pointer border-[#d926a9] bg-[#d926a9]/10 ring-1 ring-[#d926a9]"
+                        : "cursor-pointer border-white/10 bg-[#16161b]"
                   }`}
                 >
                   <input
@@ -406,6 +412,12 @@ export function CheckoutClient({
                 {formatPkr(cart.subtotalPkr)}
               </dd>
             </div>
+            {cart.discountPkr > 0 && (
+              <div className="flex justify-between text-emerald-700">
+                <dt>Promo Discount ({cart.appliedCouponCode})</dt>
+                <dd className="font-semibold">- {formatPkr(cart.discountPkr)}</dd>
+              </div>
+            )}
             <div className="flex justify-between">
               <dt className="flex items-center gap-1.5 text-brand-ink-muted">
                 <Truck className="h-3.5 w-3.5" />

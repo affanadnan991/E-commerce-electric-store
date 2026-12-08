@@ -2,6 +2,8 @@ import { randomBytes } from "node:crypto";
 import { cookies } from "next/headers";
 import { brandConfig } from "@/config/brand.config";
 import { prisma } from "@/lib/prisma";
+import { trackAnalyticsEvent } from "@/modules/analytics/analytics.service";
+import { evaluateCouponDiscount } from "@/modules/coupons/coupons.service";
 import { computeVariantAvailability } from "@/modules/inventory/availability";
 import { CartItemDTO, CartSummaryDTO } from "./cart.types";
 
@@ -70,6 +72,9 @@ export async function getCartSummaryByToken(
       items: [],
       totalQuantity: 0,
       subtotalPkr: 0,
+      appliedCouponCode: null,
+      discountPkr: 0,
+      couponError: null,
       shippingFeePkr: 0,
       totalPkr: 0,
       freeShippingThresholdPkr: brandConfig.shipping.freeShippingThresholdPkr,
@@ -117,6 +122,9 @@ export async function getCartSummaryByToken(
       items: [],
       totalQuantity: 0,
       subtotalPkr: 0,
+      appliedCouponCode: null,
+      discountPkr: 0,
+      couponError: null,
       shippingFeePkr: 0,
       totalPkr: 0,
       freeShippingThresholdPkr: brandConfig.shipping.freeShippingThresholdPkr,
@@ -164,15 +172,41 @@ export async function getCartSummaryByToken(
 
   const totalQuantity = items.reduce((sum, i) => sum + i.quantity, 0);
   const subtotalPkr = items.reduce((sum, i) => sum + i.lineTotalPkr, 0);
-  const shippingFeePkr = calculateShippingFeePkr(subtotalPkr);
+
+  let appliedCouponCode = cart.appliedCouponCode ?? null;
+  let discountPkr = 0;
+  let couponError: string | null = null;
+
+  if (appliedCouponCode && subtotalPkr > 0) {
+    const coupon = await prisma.coupon.findUnique({
+      where: { code: appliedCouponCode },
+    });
+    if (!coupon) {
+      couponError = "Coupon code no longer exists.";
+      appliedCouponCode = null;
+    } else {
+      const calc = evaluateCouponDiscount(coupon, subtotalPkr);
+      if (calc.valid) {
+        discountPkr = calc.discountPkr;
+      } else {
+        couponError = calc.reason ?? "Coupon is not valid for this order.";
+      }
+    }
+  }
+
+  const discountedSubtotal = Math.max(0, subtotalPkr - discountPkr);
+  const shippingFeePkr = calculateShippingFeePkr(discountedSubtotal);
 
   return {
     cartId: cart.id,
     items,
     totalQuantity,
     subtotalPkr,
+    appliedCouponCode,
+    discountPkr,
+    couponError,
     shippingFeePkr,
-    totalPkr: subtotalPkr + shippingFeePkr,
+    totalPkr: discountedSubtotal + shippingFeePkr,
     freeShippingThresholdPkr: brandConfig.shipping.freeShippingThresholdPkr,
     hasOutOfStockItems: items.some((i) => !i.canPurchase),
     allowOnlinePrepayment: items.every((i) => i.allowOnlinePrepayment),
@@ -236,6 +270,13 @@ export async function addItemToCart(
     create: { cartId: cart.id, variantId, quantity: nextQty },
   });
 
+  void trackAnalyticsEvent({
+    eventType: "ADD_TO_CART",
+    productId: variant.productId,
+    sessionToken: cart.sessionToken,
+    metadata: { variantId, quantity },
+  });
+
   return getCartSummaryByToken(cart.sessionToken);
 }
 
@@ -275,6 +316,61 @@ export async function clearCurrentCart(): Promise<CartSummaryDTO> {
   const cart = await prisma.cart.findUnique({ where: { sessionToken: token } });
   if (cart) {
     await prisma.cartItem.deleteMany({ where: { cartId: cart.id } });
+    await prisma.cart.update({
+      where: { id: cart.id },
+      data: { appliedCouponCode: null },
+    });
   }
+  return getCartSummaryByToken(token);
+}
+
+export async function applyCouponToCurrentCart(code: string): Promise<CartSummaryDTO> {
+  const normalized = code.trim().toUpperCase();
+  if (!normalized) {
+    throw new Error("Please enter a coupon code.");
+  }
+
+  const token = await getCartTokenFromCookie();
+  if (!token) throw new Error("Your cart is empty.");
+
+  const cart = await prisma.cart.findUnique({
+    where: { sessionToken: token },
+    include: { items: { include: { variant: true } } },
+  });
+  if (!cart || cart.items.length === 0) {
+    throw new Error("Add items to your cart before applying a coupon.");
+  }
+
+  const coupon = await prisma.coupon.findUnique({ where: { code: normalized } });
+  if (!coupon) {
+    throw new Error("Invalid coupon code.");
+  }
+
+  const subtotalPkr = cart.items.reduce(
+    (sum, i) => sum + i.variant.sellingPricePkr * i.quantity,
+    0
+  );
+  const calc = evaluateCouponDiscount(coupon, subtotalPkr);
+  if (!calc.valid) {
+    throw new Error(calc.reason ?? "Coupon is not valid.");
+  }
+
+  await prisma.cart.update({
+    where: { id: cart.id },
+    data: { appliedCouponCode: normalized },
+  });
+
+  return getCartSummaryByToken(token);
+}
+
+export async function removeCouponFromCurrentCart(): Promise<CartSummaryDTO> {
+  const token = await getCartTokenFromCookie();
+  if (!token) return getCartSummaryByToken(null);
+
+  await prisma.cart.updateMany({
+    where: { sessionToken: token },
+    data: { appliedCouponCode: null },
+  });
+
   return getCartSummaryByToken(token);
 }

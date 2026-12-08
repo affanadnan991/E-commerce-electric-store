@@ -6,7 +6,16 @@ import { LogoutButton } from "./LogoutButton";
 
 interface AdminNavShellProps {
   user: AuthenticatedUser;
-  activeTab: "overview" | "orders" | "inventory" | "catalog" | "users";
+  activeTab:
+    | "overview"
+    | "orders"
+    | "inventory"
+    | "catalog"
+    | "returns"
+    | "reviews"
+    | "marketing"
+    | "analytics"
+    | "users";
   children: React.ReactNode;
 }
 
@@ -34,6 +43,30 @@ const NAV_ITEMS: Array<{
     label: "Catalog",
     href: "/admin/catalog",
     permission: PERMISSIONS.CATALOG_READ,
+  },
+  {
+    id: "returns",
+    label: "Returns",
+    href: "/admin/returns",
+    permission: PERMISSIONS.RETURNS_MANAGE,
+  },
+  {
+    id: "reviews",
+    label: "Reviews",
+    href: "/admin/reviews",
+    permission: PERMISSIONS.REVIEWS_MODERATE,
+  },
+  {
+    id: "marketing",
+    label: "Coupons & Bundles",
+    href: "/admin/marketing",
+    permission: PERMISSIONS.COUPONS_WRITE,
+  },
+  {
+    id: "analytics",
+    label: "Analytics",
+    href: "/admin/analytics",
+    permission: PERMISSIONS.ANALYTICS_READ,
   },
   {
     id: "users",
@@ -90,7 +123,7 @@ export function AdminNavShell({
 
         <nav
           aria-label="Admin sections"
-          className="mx-auto flex max-w-7xl gap-1 overflow-x-auto border-t border-slate-100 px-4 py-2 sm:px-6"
+          className="mx-auto flex max-w-7xl gap-1 overflow-x-auto border-t border-white/10 px-4 py-2 sm:px-6"
         >
           {visibleItems.map((item) => {
             const active = item.id === activeTab;
@@ -98,10 +131,10 @@ export function AdminNavShell({
               <Link
                 key={item.id}
                 href={item.href}
-                className={`whitespace-nowrap rounded-xl px-3.5 py-2 text-xs font-semibold transition sm:text-sm ${
+                className={`whitespace-nowrap rounded-full px-3.5 py-2 text-xs font-semibold transition sm:text-sm ${
                   active
-                    ? "bg-brand-primary text-white"
-                    : "text-brand-ink-muted hover:bg-slate-100 hover:text-brand-ink"
+                    ? "bg-[#d926a9] text-white"
+                    : "text-gray-400 hover:bg-[#131317]/10 hover:text-white"
                 }`}
               >
                 {item.label}

@@ -8,15 +8,16 @@ export function middleware(req: NextRequest) {
     const ok = isSameOriginMutationRequest({
       method: req.method,
       pathname,
-      hostHeader: req.headers.get("host"),
       originHeader: req.headers.get("origin"),
       refererHeader: req.headers.get("referer"),
+      secFetchSiteHeader: req.headers.get("sec-fetch-site"),
       appUrl: process.env.APP_URL,
+      nodeEnv: process.env.NODE_ENV,
     });
 
     if (!ok) {
       return NextResponse.json(
-        { error: "Cross-origin state-changing request rejected." },
+        { error: "Cross-origin or unverified state-changing request rejected." },
         { status: 403 }
       );
     }

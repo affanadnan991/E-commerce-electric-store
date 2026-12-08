@@ -55,9 +55,9 @@ export function CategoryVisual({
 
   const Icon = getCategoryIcon(categorySlug);
   return (
-    <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-gradient-to-br from-slate-50 to-blue-50/70 p-4 text-center">
-      <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white shadow-sm ring-1 ring-slate-200/80">
-        <Icon className="h-6 w-6 text-brand-primary" aria-hidden="true" />
+    <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-gradient-to-br from-[#16161b] to-[#1f1829] p-4 text-center">
+      <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[#d926a9]/30 bg-[#1b1b21] shadow-sm">
+        <Icon className="h-6 w-6 text-[#f472b6]" aria-hidden="true" />
       </div>
       {brandName && (
         <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">

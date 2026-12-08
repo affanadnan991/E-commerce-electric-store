@@ -2,13 +2,16 @@ import { randomBytes } from "node:crypto";
 import { cookies } from "next/headers";
 import { FulfillmentSource, ProcurementOrderStatus } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
+import { trackAnalyticsEvent } from "@/modules/analytics/analytics.service";
 import {
   calculateShippingFeePkr,
   CART_COOKIE_NAME,
 } from "@/modules/cart/cart.service";
+import { evaluateCouponDiscount } from "@/modules/coupons/coupons.service";
 import { computeVariantAvailability } from "@/modules/inventory/availability";
 import { initiateOnlinePaymentForOrder } from "@/modules/payments/payment.service";
 import { sendOrderConfirmationEmail } from "@/modules/notifications/notifications.service";
+import { signOrderConfirmationToken } from "@/modules/orders/confirmation-token";
 import { GuestCheckoutInput } from "./checkout.validator";
 import { evaluateCodRisk } from "./cod-risk";
 
@@ -33,6 +36,7 @@ function generateOrderNumber(): string {
 export interface PlaceOrderResult {
   orderId: string;
   orderNumber: string;
+  confirmationToken: string;
   paymentMethod: "COD" | "ONLINE_GATEWAY";
   paymentRedirectUrl: string | null;
   deduplicated: boolean;
@@ -49,6 +53,7 @@ export async function placeGuestOrder(
     return {
       orderId: existingOrder.id,
       orderNumber: existingOrder.orderNumber,
+      confirmationToken: signOrderConfirmationToken(existingOrder.orderNumber),
       paymentMethod: existingOrder.paymentMethod,
       paymentRedirectUrl: null,
       deduplicated: true,
@@ -178,8 +183,36 @@ export async function placeGuestOrder(
       });
     }
 
-    const shippingFeePkr = calculateShippingFeePkr(subtotalPkr);
-    const totalPkr = subtotalPkr + shippingFeePkr;
+    let discountPkr = 0;
+    let appliedCouponId: string | null = null;
+    let appliedCouponCode: string | null = null;
+
+    if (cart.appliedCouponCode) {
+      const coupon = await tx.coupon.findUnique({
+        where: { code: cart.appliedCouponCode },
+      });
+      if (coupon) {
+        const calc = evaluateCouponDiscount(coupon, subtotalPkr);
+        if (calc.valid) {
+          const updatedCouponCount = await tx.$executeRaw`
+            UPDATE "Coupon"
+            SET "usedCount" = "usedCount" + 1
+            WHERE "id" = ${coupon.id}
+              AND "isActive" = true
+              AND ("usageLimit" IS NULL OR "usedCount" < "usageLimit")
+          `;
+          if (updatedCouponCount === 1) {
+            discountPkr = calc.discountPkr;
+            appliedCouponId = coupon.id;
+            appliedCouponCode = coupon.code;
+          }
+        }
+      }
+    }
+
+    const discountedSubtotal = Math.max(0, subtotalPkr - discountPkr);
+    const shippingFeePkr = calculateShippingFeePkr(discountedSubtotal);
+    const totalPkr = discountedSubtotal + shippingFeePkr;
 
     const existingRisk = await tx.customerRiskProfile.findUnique({
       where: { phoneNormalized: input.customerPhone },
@@ -222,6 +255,9 @@ export async function placeGuestOrder(
         customerStatus: "PENDING_CONFIRMATION",
         procurementStatus,
         subtotalPkr,
+        discountPkr,
+        couponId: appliedCouponId,
+        couponCode: appliedCouponCode,
         shippingFeePkr,
         totalPkr,
         codVerificationStatus: codRisk.status,
@@ -290,10 +326,20 @@ export async function placeGuestOrder(
       },
     });
 
-    // Clear cart items inside same transaction
+    // Clear cart items and applied coupon inside same transaction
     await tx.cartItem.deleteMany({ where: { cartId: cart.id } });
+    await tx.cart.update({
+      where: { id: cart.id },
+      data: { appliedCouponCode: null },
+    });
 
     return order;
+  });
+
+  void trackAnalyticsEvent({
+    eventType: "ORDER_PLACED",
+    sessionToken: cartToken,
+    metadata: { orderNumber: createdOrder.orderNumber, totalPkr: createdOrder.totalPkr },
   });
 
   let paymentRedirectUrl: string | null = null;
@@ -315,6 +361,7 @@ export async function placeGuestOrder(
   return {
     orderId: createdOrder.id,
     orderNumber: createdOrder.orderNumber,
+    confirmationToken: signOrderConfirmationToken(createdOrder.orderNumber),
     paymentMethod: createdOrder.paymentMethod,
     paymentRedirectUrl,
     deduplicated: false,
