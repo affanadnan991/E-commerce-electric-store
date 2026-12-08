@@ -43,7 +43,7 @@ export function HeroSection() {
           >
             Tactical headsets, studio microphones, and competitive peripherals
             tuned for Pakistani esports players and creators. Starting at{" "}
-            <span className="font-semibold text-[#f8fafc]">[YOUR PRICE]</span>{" "}
+            <span className="font-semibold text-[#f8fafc]">[Rs. 4,999]</span>{" "}
             with pre-dispatch quality verification.
           </motion.p>
 
